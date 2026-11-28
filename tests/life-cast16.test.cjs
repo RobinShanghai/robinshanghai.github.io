@@ -82,7 +82,7 @@ test('browser script order, locked navigation, three random pools and Robin star
 test('new portrait is optimized JPEG, hidden identity is explicitly not a real likeness',()=>{
  const c=E.characters.find(c=>c.id==='zhixia01'),buf=fs.readFileSync(__dirname+'/../life/assets/'+c.image);a.equal(buf.readUInt16BE(0),0xffd8);a.ok(buf.length<120000);
  a.equal(E.characters.find(c=>c.id==='robin05').image,null);
- const html=fs.readFileSync(__dirname+'/../life/robin.html','utf8');a.ok(html.indexOf('hidden-character.js')<html.indexOf('src="robin.js'));
+ const html=fs.readFileSync(__dirname+'/../life/robin.html','utf8');a.ok(html.indexOf('hidden-character.js')<html.indexOf('src="robin-origins.js'));
 });
 test('completed existing Robin short saves unlock through UI; storage failure never redirects',()=>{
  for(const blocked of [false,true]){
