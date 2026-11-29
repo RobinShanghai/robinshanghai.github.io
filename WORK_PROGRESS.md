@@ -57,3 +57,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.7 · Robin 真人封面
 从 7f8f599 续作。选角页及人物详情换用本人新提供的戴耳机照片，960×960 方形裁剪，轻调亮度与颜色，沿用 portrait-robin-cover.webp 并更新缓存标识。本人未说明新照片的拍摄年龄，封面仅标「本人提供」。原18岁档案照和自述篇继续使用此前提供的照片。变更在 life/app.js、index.html、assets/portrait-robin-cover.webp 及 tests/life-cast16.test.cjs。人物与肖像测试12项通过。
+
+## V3.2.8 · Robin 封面换景
+接续 5fbb76a。以戴耳机的真人封面为底图，更换为暖光画室背景并增强细节，输出1254×1254 WebP。封面说明注明 AI 修整；自述篇及18岁档案原照沿用上一版。修改 life/assets/portrait-robin-cover.webp、life/app.js、life/index.html 与 tests/life-cast16.test.cjs。人物与肖像测试12项通过。
