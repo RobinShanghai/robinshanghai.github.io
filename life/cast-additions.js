@@ -15,7 +15,7 @@ const additions=[{
  history:context.history.split('。')[0]+'。知夏的社区、岗位和征稿均为虚构；这一宏观变化不等于她能直接获得某个职位。',
  paths:[['学习录音剪辑，兼职维持生活','study','声音制作学徒'],['接受助教工作，周末采集声音','craft','助教与业余记录者'],['与叶舟试做小型声音刊物','venture','声音刊物策划人'],['留在本地工作，先帮助父母安排日常','family','本地机构助理']]
 },{
- ...common,id:'robin05',name:'Robin',gender:'男',city:'上海',birth:1987,start:2005,image:'portrait-robin-age18.jpg',hidden:true,title:'如果，Robin从这里重新选择',tags:['隐藏人物','平行人生','音乐与探索'],
+ ...common,id:'robin05',name:'Robin',gender:'男',city:'上海',birth:1987,start:2005,image:'portrait-robin-age18.jpg',coverImage:'portrait-robin-cover.webp',hidden:true,title:'如果，Robin从这里重新选择',tags:['隐藏人物','平行人生','音乐与探索'],
  wealth:55,intellect:78,status:45,network:42,looks:80,art:82,sport:82,social:65,health:88,cash:12000,salary:18000,living:1200,support:500,
  personality:'好奇、喜欢亲自体验，重视自主空间，也会在多种兴趣之间犹豫（平行人生设定）',role:'寻找方向的上海青年',goal:'探索音乐、表达和实用创作，选择愿意长期过的生活',
  family:'这是以Robin的公开兴趣为灵感的平行人生。模拟中的家庭提供有限生活支持，希望你先安排收入和学习；家庭对话、关系、预算、能力值和青春经历全部是游戏虚构，不代表本人事实。',

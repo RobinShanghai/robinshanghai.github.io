@@ -51,3 +51,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.5 · Robin 的18岁档案照
 接续 549d26c。本人授权公开的 400×300 原照已接入 Robin 自述篇首页、解锁后的人物档案与游戏头像。JPEG 像素逐一比对一致，发布副本移除 EXIF 与文件备注。中晚年显示档案照时另标拍摄年龄。修改 life/assets/portrait-robin-age18.jpg、cast-additions.js、app.js、index.html、robin.html、robin-origins.js 及两项测试文件。人物、旧档、解锁及自述篇测试共14项通过。提交标题 Publish Robin's supplied age-18 archive portrait。
+
+## V3.2.6 · Robin 角色封面
+以 Robin 本人提供的18岁照片为形象参考，生成独立高清方形角色封面并转换为 WebP。选角卡、人物封面使用创作肖像；自述篇和人生档案仍使用原照。修改 life/assets/portrait-robin-cover.webp、cast-additions.js、app.js、index.html 及 tests/life-cast16.test.cjs。人物与肖像测试已通过。发布提交标题 Add Robin's cinematic character cover。
