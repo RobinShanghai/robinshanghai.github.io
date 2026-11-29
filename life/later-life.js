@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const stories=typeof module==='undefined'?root.LifeLaterStories:require('./later-stories');
+const friends=typeof module==='undefined'?root.LifeOldFriends:require('./old-friends');
 const ages=[35,50,65];
 const option=(id,label,result)=>({id,label,result});
 function context(s){
@@ -31,6 +32,15 @@ function scene(s,path=s.later||[]){
    }
    if(k.buffer&&k.qualified)options.push(option('trial','拿出一段生活储备，先做一个有期限的试验','你承担了这段时间的开销，换来决定何时收手的权利。试过的东西还在，备用的钱已经花了。'));
    if(k.setback)options.push(option('repair','把那次没有如愿的经历写进交接簿','在「'+(s.history[s.history.length-1-k.setback.node]?.title||'那次申请')+'」留下的问题，你这次一项项记了下来。后来接手的人知道该先问谁，也看见了你当时的窘迫。'));
+   if(friends.available(s)){
+     const visit=friends.visits[s.characterId];
+     // Keep the personal invitation and both earned opportunities on crowded menus.
+     if(options.length===6)options=options.filter(o=>o.id!=='withdraw');
+     options.push(option('visit',visit.invitation,visit.firstVisit));
+   }
+ }else if(path[0]==='visit'&&friends.available(s)){
+   const encounter=n===1?friends.meeting(s,k):friends.reunion(s,path[1]);
+   return {age,year,...encounter};
  }else if(n===1){
    const first=scene(s,[]).options.find(o=>o.id===path[0]);
    title=d.object;text=d.late+'\n'+first.result;

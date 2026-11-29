@@ -29,3 +29,8 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 - 验收：89项测试通过。覆盖16人的每条中晚年组合、连续三个检查点、35岁→50岁→65岁→人生小传的正常界面入口、重载恢复、旧青年流程与Robin旧短篇。后续从 life/later-stories.js、later-life.js、app.js 和 tests/life-later.test.cjs 继续。公网站点的本次发布提交标题为 Add branching midlife, retirement biographies and Robin route comparisons。
 
 - 游戏提交 227d7c56bf37f8617afd0505bbd45ca10833b151，Pages 46211242363 成功。公开浏览器实测陈晓雨从选角、12次青年抉择和日常，经35岁小批量修补、50岁追索打版署名、65岁留存公开页，生成完整小传；Robin 新版七节点入口已核对。
+
+## V3.2 · 旧人重逢
+- 接续 main 的 347afe528ec91b8a9f89a3e8c68f24923e85fb27。16 位既有人物各自沿用青年篇的一位亲友。青年期实际增进交情后，35 岁多一个见面的选择；接下后，50 岁有四种回应，65 岁按回应开放不同的回顾行动，选择及错过的机会写入人生小传。
+- 规则在 life/old-friends.js、life/later-life.js，新进入中晚年时由 life/app.js 开启。已经进入中晚年的旧档继续使用原选项。入口更新在 life/index.html 与根 index.html。沿用现有图片。Robin 的老友剧情属于虚构平行人生，自述短篇另行保留。
+- 验证：tests/life-old-friends.test.cjs、life-later.test.cjs、life-cast16.test.cjs 合计 15 项通过。16 人均由正常青年选项达到邀约条件，覆盖 320 种新路线组合、旧中晚年存档、读档分支与传记。发布提交按标题查找 Add returning friends and branching reunions in later life；公开部署状态见对应 Pages 运行。
