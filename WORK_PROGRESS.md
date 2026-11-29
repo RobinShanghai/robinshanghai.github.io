@@ -63,3 +63,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.9 · Robin 画室半身像
 Robin 选定 A 版「画室窗边」。选角卡与人物详情共用 1254×1254 WebP 半身像，图注标明据本人照片 AI 创作。更新 life/assets/portrait-robin-cover.webp、life/app.js、life/index.html 及 tests/life-cast16.test.cjs。人物与肖像定向测试 12 项通过。提交标题为 Publish Robin's selected waist-up art studio portrait；对应 Pages 运行可核对部署状态。
+
+## V3.2.10 · 机会场景里的心声
+Robin 的 A 版封面已于 9d533f8 发布，Pages 运行 46273278502 成功。16 位人物各改写一条青年机会选择和一条答应邀约后的履约选择，共 32 条。改动在 life/opportunities.js、life/index.html。对照执行新旧机会模块 480 组，验证全部人物在不同属性、邀约和节点下的行动顺序、效果、条件及回访结果。未重跑整站套件。发布提交标题 Give each character a voice in opportunity choices。
