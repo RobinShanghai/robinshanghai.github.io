@@ -67,3 +67,13 @@ test('the 15 picture albums match their character and age, with three distinct i
   }
   assert.equal(imageHashes.size, 90);
 });
+
+test('all sixteen playable openings render a pausable motion layer',()=>{
+  for(const c of engine.characters){
+    const scene=engine.getScene(engine.createCharacter(c.id,715));
+    const key=art.eventArt(scene,c.id)[0];
+    const html=art.sceneHeading(scene.title,key,true);
+    assert.match(html,/class="scene-motion"/,c.name);
+    assert.match(html,/播放动图/,c.name);
+  }
+});

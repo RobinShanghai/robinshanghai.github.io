@@ -41,3 +41,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.2 · 场景动图
 从 319ab330 续作。录音室、泳池与剧场沿用原照片，以网页动画呈现转动的带盘、水面反光和灯下浮尘。三个场景在 Noah、Camille 与 Maya 开局可见。动图独立于存档，可暂停并记住偏好；系统减少动态时展示原图。入口在 life/scene-art.js、style.css、app.js 与 index.html。媒体和界面测试共14项通过，另核对三个实际开局映射。提交标题 Animate tape reels, pool reflections and theatre light in scene photos。
+
+## V3.2.3 · 全员动态开场
+接续 7aa2022。新增摄影、打版、维修、办公室、教室、餐桌与跑道七类照片的局部循环。复用原场景图与暂停偏好，全部16人开场（含隐藏Robin平行人生）可触发。修改 life/scene-art.js、style.css、index.html 与 tests/life-media.test.cjs。媒体与界面测试15项通过。提交标题 Animate scene photos across all character openings。

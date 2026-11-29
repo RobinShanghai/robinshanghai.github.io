@@ -58,3 +58,17 @@
 @keyframes pool-drift{from{transform:translate(-3px,1px)}to{transform:translate(4px,-2px)}}
 @keyframes light-shift{from{opacity:.18;transform:translateX(-3px)}to{opacity:.95;transform:translateX(5px)}}
 @keyframes dust-rise{0%{opacity:0;transform:translate(0,10px)}45%{opacity:.7}100%{opacity:0;transform:translate(6px,-12px)}}
+@media (prefers-reduced-motion:no-preference){
+  .glass-glint{animation:lens-reflection 6s ease-in-out infinite alternate}
+  .blade-glint{animation:blade-reflection 6s ease-in-out infinite}
+  .meter-needle{transform-origin:508px 189px;animation:meter-reading 4s ease-in-out infinite}
+  .desk-light{animation:window-light 8s ease-in-out infinite alternate}
+  .meal-steam{animation:steam-rise 4s ease-out infinite}
+  .track-shade{animation:leaf-sway 5s ease-in-out infinite alternate}
+}
+@keyframes lens-reflection{from{opacity:.06;transform:translate(-9px,3px)}to{opacity:.55;transform:translate(8px,-4px)}}
+@keyframes blade-reflection{0%,100%{opacity:0}10%{opacity:0;transform:translateX(-24px)}45%{opacity:.9}75%{opacity:0;transform:translateX(170px)}}
+@keyframes meter-reading{0%,100%{transform:rotate(0deg)}24%{transform:rotate(28deg)}34%{transform:rotate(21deg)}60%{transform:rotate(24deg)}}
+@keyframes window-light{from{opacity:.1;transform:translateX(-13px)}to{opacity:.5;transform:translateX(11px)}}
+@keyframes steam-rise{0%{opacity:0;transform:translate(0,5px)}30%{opacity:.36}100%{opacity:0;transform:translate(8px,-15px)}}
+@keyframes leaf-sway{from{opacity:.45;transform:translate(-11px,1px)}to{opacity:.9;transform:translate(9px,-2px)}}

@@ -186,7 +186,22 @@ function sceneMotion(key) {
       <g transform="rotate(27 438 198)"><ellipse class="stage-light" cx="438" cy="198" rx="39" ry="159" fill="url(#stage-glow)"/></g>
       <g class="stage-dust" fill="#ffe8b5"><circle cx="464" cy="148" r="1.4"/><circle cx="450" cy="186" r="1.1"/><circle cx="421" cy="168" r="1.5"/><circle cx="406" cy="239" r="1.2"/><circle cx="385" cy="279" r="1.3"/><circle cx="428" cy="237" r=".9"/></g></svg>`;
   }
-  return '';
+  // Coordinates refer to the uncropped original, in the same space as the photograph.
+  const details={
+    camera:'<ellipse class="glass-glint" cx="342" cy="208" rx="24" ry="10" fill="url(#local-light)"/>',
+    design:'<clipPath id="blade-edge"><path d="M108 280 L302 249 L291 274 L138 289 Z"/></clipPath><g clip-path="url(#blade-edge)"><ellipse class="blade-glint" cx="130" cy="272" rx="36" ry="24" fill="url(#local-light)"/></g>',
+    electronics:'<path d="M487 164 L506 187" stroke="#c9ac89" stroke-width="2.6"/><path class="meter-needle" d="M508 189 L486 162" stroke="#37291d" stroke-width="1.6"/>',
+    office:'<ellipse class="desk-light" cx="385" cy="433" rx="153" ry="22" fill="url(#local-light)"/>',
+    school:'<g transform="rotate(24 376 284)"><ellipse class="desk-light" cx="376" cy="284" rx="73" ry="21" fill="url(#local-light)"/></g>',
+    home:'<g transform="translate(344 335)"><path class="meal-steam" d="M0 1 C-16 -18 13 -24 1 -45 M14 0 C24 -14 5 -26 17 -41" fill="none" stroke="#fff4df" stroke-width="3" stroke-linecap="round"/></g>',
+    track:'<g class="track-shade" fill="url(#leaf-shadow)"><ellipse cx="318" cy="211" rx="58" ry="9"/><ellipse cx="378" cy="219" rx="31" ry="6"/><ellipse cx="286" cy="227" rx="42" ry="8"/></g>'
+  };
+  if(!Object.hasOwn(details,key))return '';
+  const box=['home','office'].includes(key)?'0 0 627 627':'0 0 600 400';
+  return `<svg class="scene-motion" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+    <radialGradient id="local-light"><stop stop-color="#fff1cb" stop-opacity=".8"/><stop offset="1" stop-color="#fff1cb" stop-opacity="0"/></radialGradient>
+    <radialGradient id="leaf-shadow"><stop stop-color="#342b25" stop-opacity=".55"/><stop offset="1" stop-color="#342b25" stop-opacity="0"/></radialGradient>
+    </defs>${details[key]}</svg>`;
 }
 
 function sceneHeading(title, key, paused=false) {
