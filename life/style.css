@@ -41,3 +41,20 @@
 .scene-tools a,.scene-tools button{font-size:.9rem;color:var(--green);min-height:44px;padding:.6rem 0}
 .story .choice{font-size:1rem;min-height:52px}
 @media(max-width:760px){.game .profile{display:flex;align-items:center}.game .profile-photo{width:70px;height:82px;min-width:70px}.game .profile-photo .photo-label{display:none}.game .profile-body{padding:0 14px}.game .profile-body p{margin:.2rem 0}.game .profile-photo .robin-identity{min-height:82px;height:82px}.game .profile-photo .robin-identity strong{font-size:28px}.game .profile-photo .robin-identity span{display:none}}
+
+/* The photo and its moving details share one crop; the heading stays on its own layer. */
+.scene-motion,.motion-toggle{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .motion-scene{min-height:clamp(150px,20vw,202px)}
+  .scene-motion{display:block;position:absolute;right:0;top:0;width:63%;height:100%;z-index:-2;pointer-events:none}
+  .motion-toggle{display:block;position:absolute;right:8px;bottom:8px;padding:4px 9px;min-height:32px;border:1px solid #ffffff75;border-radius:6px;background:#152523e6;color:white;font:inherit;font-size:12px;cursor:pointer}
+  .turn-reel{animation:reel-turn 8s linear infinite;transform-origin:0 0;transform-box:view-box}
+  .drifting-water{animation:pool-drift 3.6s ease-in-out infinite alternate}
+  .stage-light{animation:light-shift 7s ease-in-out infinite alternate}
+  .stage-dust{animation:dust-rise 6s ease-in-out infinite}
+  .motion-scene[data-paused="true"] .scene-motion *{animation-play-state:paused}
+}
+@keyframes reel-turn{to{transform:rotate(360deg)}}
+@keyframes pool-drift{from{transform:translate(-3px,1px)}to{transform:translate(4px,-2px)}}
+@keyframes light-shift{from{opacity:.18;transform:translateX(-3px)}to{opacity:.95;transform:translateX(5px)}}
+@keyframes dust-rise{0%{opacity:0;transform:translate(0,10px)}45%{opacity:.7}100%{opacity:0;transform:translate(6px,-12px)}}

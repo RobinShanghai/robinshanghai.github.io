@@ -38,3 +38,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.1 · 未能到场的人
 从 b6be923 继续。在 life/old-friends.js 为陈晓雨、Ethan、Ruth、隐藏 Robin 新增四种由对方提出的异地参与方式。50岁选择会留下具体物件，并解锁65岁独有行动。life/app.js 仅在新进入中晚年时设置版本标记；life/index.html 更新脚本缓存。两组定向测试共12项通过，新增用例在 tests/life-old-friends.test.cjs，覆盖老档、读档重建与选项互斥。发布提交标题为 Add private exchanges across distance for four returning friends。其他人物沿用原有重逢路线。
+
+## V3.2.2 · 场景动图
+从 319ab330 续作。录音室、泳池与剧场沿用原照片，以网页动画呈现转动的带盘、水面反光和灯下浮尘。三个场景在 Noah、Camille 与 Maya 开局可见。动图独立于存档，可暂停并记住偏好；系统减少动态时展示原图。入口在 life/scene-art.js、style.css、app.js 与 index.html。媒体和界面测试共14项通过，另核对三个实际开局映射。提交标题 Animate tape reels, pool reflections and theatre light in scene photos。

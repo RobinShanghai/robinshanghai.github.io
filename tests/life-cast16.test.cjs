@@ -117,3 +117,20 @@ test('normal page controls carry a youth save through all three later checkpoint
  const resumed=browser('',game.storage);resumed.click({action:'begin'});
  a.match(resumed.node('app').innerHTML,/从十八岁起的全部经历/);
 });
+
+test('animated scenes respect pause across reloads without advancing a turn',()=>{
+ const b=browser('?character=noah73');
+ b.click({action:'start-character'});
+ a.match(b.node('app').innerHTML,/class="turn-reel"/);
+ const turn=vm.runInContext('state.turns',b.ctx);
+ const header={dataset:{}}, button={dataset:{action:'scene-motion'},closest:()=>header};
+ b.node('app').listeners.click({target:{closest:()=>button}});
+ a.equal(header.dataset.paused,'true');
+ a.equal(button.textContent,'播放动图');
+ a.equal(vm.runInContext('state.turns',b.ctx),turn);
+ const restored=browser('',b.storage);
+ restored.click({action:'begin'});
+ a.match(restored.node('app').innerHTML,/data-paused="true"/);
+ restored.node('app').listeners.click({target:{closest:()=>button}});
+ a.equal(button.textContent,'暂停动图');
+});

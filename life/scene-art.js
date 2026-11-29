@@ -160,10 +160,41 @@ function choiceMedia(choice, override) {
   </span>`;
 }
 
-function sceneHeading(title, key) {
+function sceneMotion(key) {
+  // Coordinates are in the original photograph; the SVG uses the same centered crop as the img.
+  const photo=scenePhoto(key);
+  if(key==='studio'){
+    // Rotate inside each projected ellipse, keeping the deck and its outer rims still.
+    function reel(id,x,y,rx,ry) {
+      return `<g transform="translate(${x} ${y}) scale(${rx} ${ry})">
+        <clipPath id="${id}"><circle r="1"/></clipPath>
+        <g clip-path="url(#${id})"><g class="turn-reel">
+          <image href="${photo}" x="${-x/rx}" y="${-y/ry}" width="${600/rx}" height="${400/ry}" preserveAspectRatio="none"/>
+        </g></g></g>`;
+    }
+    return `<svg class="scene-motion" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${reel('takeup',439,108,90,99)}${reel('supply',264,123,56,68)}</svg>`;
+  }
+  if(key==='pool'){
+    return `<svg class="scene-motion" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="ripple-fade"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+      <mask id="surface-water"><g fill="url(#ripple-fade)"><ellipse cx="497" cy="381" rx="91" ry="15"/><ellipse cx="353" cy="363" rx="58" ry="10"/><ellipse cx="155" cy="492" rx="140" ry="29"/><ellipse cx="544" cy="445" rx="71" ry="21"/></g></mask></defs>
+      <g mask="url(#surface-water)"><image class="drifting-water" href="${photo}" width="627" height="627"/></g></svg>`;
+  }
+  if(key==='theatre'){
+    return `<svg class="scene-motion" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="stage-glow"><stop stop-color="#ffe3a2" stop-opacity=".35"/><stop offset="1" stop-color="#ffe3a2" stop-opacity="0"/></radialGradient></defs>
+      <g transform="rotate(27 438 198)"><ellipse class="stage-light" cx="438" cy="198" rx="39" ry="159" fill="url(#stage-glow)"/></g>
+      <g class="stage-dust" fill="#ffe8b5"><circle cx="464" cy="148" r="1.4"/><circle cx="450" cy="186" r="1.1"/><circle cx="421" cy="168" r="1.5"/><circle cx="406" cy="239" r="1.2"/><circle cx="385" cy="279" r="1.3"/><circle cx="428" cy="237" r=".9"/></g></svg>`;
+  }
+  return '';
+}
+
+function sceneHeading(title, key, paused=false) {
   if (!Object.hasOwn(sceneSymbols, key)) return `<h1>${esc(title)}</h1>`;
-  return `<header class="scene-heading"><img src="${scenePhoto(key)}" alt="${photoDescriptions[key]}" decoding="async">
-    <h1>${esc(title)}</h1></header>`;
+  const motion=sceneMotion(key);
+  const control=motion ? `<button type="button" class="motion-toggle" data-action="scene-motion">${paused?'播放动图':'暂停动图'}</button>` : '';
+  return `<header class="scene-heading${motion?' motion-scene':''}" data-paused="${paused}"><img src="${scenePhoto(key)}" alt="${photoDescriptions[key]}" decoding="async">
+    ${motion}<h1>${esc(title)}</h1>${control}</header>`;
 }
 
 // These marks describe the action. Two choices in the same studio can mean

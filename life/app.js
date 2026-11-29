@@ -7,6 +7,8 @@ const portrait=(c,alt)=>c?.hidden?`<div class="portrait-placeholder robin-identi
 const selectFilter=(id,label,values,value)=>`<label>${label}<select id="${id}" aria-label="${label}">${values.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
 $('app').addEventListener('error',e=>{if(e.target.matches?.('.choice-media img, .scene-heading img'))e.target.hidden=true;},true);
 let soundStorage;try{soundStorage=window.localStorage;}catch{}
+let motionPaused=false;
+try{motionPaused=soundStorage?.getItem('life_scene_motion')==='paused';}catch{}
 const sound=LifeAudio.create({AudioContext:window.AudioContext||window.webkitAudioContext,storage:soundStorage,document,addEventListener:window.addEventListener.bind(window)});
 function syncSoundScene(){sound.setScene(page==='game'&&tab==='story'&&!$('settings').open?LifeAudio.sceneFor(state):null);}
 function soundControls(){const p=sound.settings();$('soundEnabled').checked=p.enabled;$('ambientEnabled').checked=p.ambient;$('soundVolume').value=Math.round(p.volume*100);$('soundVolumeValue').value=Math.round(p.volume*100)+'%';for(const id of ['soundEnabled','ambientEnabled','soundVolume','soundPreview'])$(id).disabled=!sound.supported;$('soundStatus').textContent=sound.supported?'点击开启后播放；切到后台自动停止。场景声目前为家庭钟声和泳池水声的合成示意。':'当前浏览器不支持音效，文字游戏可正常游玩。';}
@@ -89,7 +91,7 @@ function story(){
    return `<span class="scene-label">${esc(record.date)}</span><h1>${esc(record.title)}</h1><blockquote class="result-quote">${esc(record.decision)}</blockquote><p class="narrative">${esc(state.lastResult)}</p><button class="primary" data-action="next">${state.turns>=LIMIT?'回望这一章':'翻到下一页'}</button>`;
  }
  const scene=E.getScene(state),art=eventArt(scene,state.characterId);
- return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0])}
+ return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],motionPaused)}
  <p class="narrative">${esc(scene.text)}</p><div class="choice-heading">你会怎么做？</div>
  <div class="choices">${scene.choices.map((c,i)=>{
    if(c.require&&!c.require(state))return '';
@@ -157,6 +159,13 @@ function render() {
 }
 $('app').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.action==='scene-motion'){
+   motionPaused=!motionPaused;
+   b.closest('.scene-heading').dataset.paused=String(motionPaused);
+   b.textContent=motionPaused?'播放动图':'暂停动图';
+   try{soundStorage?.setItem('life_scene_motion',motionPaused?'paused':'playing');}catch{}
+   return;
+ }
  if(b.dataset.action==='later-start'&&LifeLater.eligible(state)&&!state.later){
    state.later=[];
    state.flags.friendVisits='1';
