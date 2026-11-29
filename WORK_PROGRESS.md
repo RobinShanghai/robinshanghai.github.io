@@ -66,3 +66,7 @@ Robin 选定 A 版「画室窗边」。选角卡与人物详情共用 1254×1254
 
 ## V3.2.10 · 机会场景里的心声
 Robin 的 A 版封面已于 9d533f8 发布，Pages 运行 46273278502 成功。16 位人物各改写一条青年机会选择和一条答应邀约后的履约选择，共 32 条。改动在 life/opportunities.js、life/index.html。对照执行新旧机会模块 480 组，验证全部人物在不同属性、邀约和节点下的行动顺序、效果、条件及回访结果。未重跑整站套件。发布提交标题 Give each character a voice in opportunity choices。
+
+## V3.3 · 游戏图片改为循环 GIF
+基线 12788146。清点 life/assets 下 137 张 JPEG 和 1 张 WebP，每张均有同名 GIF。普通人物照、分龄照与群像使用原图缓慢推近后拉回；泳道使用 16 帧水面位移；录音室的两个卷盘沿各自轴心转动。剧场、镜头、工作台等使用局部光影。另有 11 个行动图标 GIF，16 张选角缩图。源图用于暂停和减少动态模式。
+主要入口为 life/motion-images.js、scene-art.js、app.js、index.html、robin.html、robin-origins.js、style.css 和个人站 index.html。生成时逐个解码全部 GIF 的每一帧，检查循环元数据及画面变化；泳道 560×560，每两帧至少 41098 个像素变化。测试文件为 tests/life-media.test.cjs 和 life-cast16.test.cjs。本轮运行的是游戏脚本及资源定向验证，未在实体手机验收。断点以 main 上 Publish animated GIFs for every game photograph and action icon 及其 Pages 运行为准。

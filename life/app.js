@@ -4,15 +4,20 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state = null, page = 'cover', tab = 'story', timer, selected=null,  countryFilter='全部',categoryFilter='全部',decadeFilter='全部',genderFilter='全部';
 const robinPhotoLabel='Robin，18岁 · 本人提供';
-const portrait=(c,alt)=>c?.image?`<img src="assets/${c.image}" alt="${esc(c.id==='robin05'?robinPhotoLabel:alt)}" loading="lazy">`:`<div class="portrait-placeholder" role="img" aria-label="${esc(alt)}，暂未配置肖像"><strong>${esc(c?.name||'人物')}</strong><span>人物档案 · 肖像待补</span></div>`;
+const portrait=(c,alt)=>c?.image?`<img ${LifeMotion.attributes("assets/"+esc(c.image))} alt="${esc(c.id==='robin05'?robinPhotoLabel:alt)}" loading="lazy">`:`<div class="portrait-placeholder" role="img" aria-label="${esc(alt)}，暂未配置肖像"><strong>${esc(c?.name||'人物')}</strong><span>人物档案 · 肖像待补</span></div>`;
 const coverPortrait=c=>c.coverImage
-  ? `<img src="assets/${esc(c.coverImage)}?v=329" alt="${esc(c.name)} · 画室窗边，手持速写本的半身像" loading="lazy">`
+  ? `<img ${LifeMotion.attributes("assets/"+esc(c.coverImage)+"?v=329")} alt="${esc(c.name)} · 画室窗边，手持速写本的半身像" loading="lazy">`
   : portrait(c,c.name);
+function cardPortrait(c) {
+  const file = c.coverImage || c.image;
+  if (!file) return portrait(c,c.name);
+  const still = 'assets/' + esc(file);
+  const small = still.replace(/\.(jpg|webp)$/, '-card.gif');
+  return `<img ${LifeMotion.attributes(still, small)} loading="lazy" decoding="async" alt="${esc(c.name)} · 人物封面">`;
+}
 const selectFilter=(id,label,values,value)=>`<label>${label}<select id="${id}" aria-label="${label}">${values.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
 $('app').addEventListener('error',e=>{if(e.target.matches?.('.choice-media img, .scene-heading img'))e.target.hidden=true;},true);
 let soundStorage;try{soundStorage=window.localStorage;}catch{}
-let motionPaused=false;
-try{motionPaused=soundStorage?.getItem('life_scene_motion')==='paused';}catch{}
 const sound=LifeAudio.create({AudioContext:window.AudioContext||window.webkitAudioContext,storage:soundStorage,document,addEventListener:window.addEventListener.bind(window)});
 function syncSoundScene(){sound.setScene(page==='game'&&tab==='story'&&!$('settings').open?LifeAudio.sceneFor(state):null);}
 function soundControls(){const p=sound.settings();$('soundEnabled').checked=p.enabled;$('ambientEnabled').checked=p.ambient;$('soundVolume').value=Math.round(p.volume*100);$('soundVolumeValue').value=Math.round(p.volume*100)+'%';for(const id of ['soundEnabled','ambientEnabled','soundVolume','soundPreview'])$(id).disabled=!sound.supported;$('soundStatus').textContent=sound.supported?'点击开启后播放；切到后台自动停止。场景声目前为家庭钟声和泳池水声的合成示意。':'当前浏览器不支持音效，文字游戏可正常游玩。';}
@@ -49,14 +54,14 @@ function openSaves(){sound.setScene(null);renderSaves();$('settings').showModal(
 function renderSaves(){if(!vault)return;const d=vault.view();$('saveList').innerHTML=`<h3>人生分支</h3>${d.branches.map(b=>`<article class="save-card"><strong>${esc(b.name)}</strong><small>${esc(b.state.name)} · ${laterAge(b.state)} 岁 · ${(b.state.later?b.state.birthYear+laterAge(b.state):b.state.year)} 年 · ${esc(laterTitle(b.state))}<br>${esc(new Date(b.updated).toLocaleString())}</small><button data-save-op="resume" data-id="${esc(b.id)}">${b.id===d.active?'当前分支':'继续此分支'}</button><button data-save-op="rename-branch" data-id="${esc(b.id)}">重命名</button>${b.id!==d.active?`<button data-save-op="delete-branch" data-id="${esc(b.id)}">删除</button>`:''}</article>`).join('')}<h3>决策前检查点与手动存档</h3>${d.slots.slice().reverse().map(c=>`<article class="save-card"><strong>${esc(c.name)}</strong><small>${esc(d.branches.find(b=>b.id===c.branchId)?.name)} · ${esc(c.state.name)} · ${laterAge(c.state)} 岁 · ${(c.state.later?c.state.birthYear+laterAge(c.state):c.state.year)} 年<br>${esc(new Date(c.created).toLocaleString())} · ${c.kind==='auto'?'自动检查点':'手动保存'}</small><button data-save-op="load" data-id="${esc(c.id)}">读取并创建新分支</button><button data-save-op="rename-slot" data-id="${esc(c.id)}">重命名</button><button data-save-op="delete-slot" data-id="${esc(c.id)}">删除</button></article>`).join('')||'<p>开始游戏后会自动保存决策前检查点。</p>'}`;}
 function availableCast(){return LifeHiddenCharacter.available(E.characters,LifeHiddenCharacter.unlocked(soundStorage),state?.characterId);}
 function filteredCast(){const allowed=new Set(availableCast().map(c=>c.id));return E.filterCharacters({category:categoryFilter,country:countryFilter,gender:genderFilter,decade:decadeFilter}).filter(c=>allowed.has(c.id));}
-function cover(){const cast=filteredCast(),available=availableCast();return `<section class="cast-intro cast-landing"><div class="cast-poster"><img src="assets/life-ensemble-v2.jpg" srcset="assets/life-ensemble-v2-small.jpg 800w, assets/life-ensemble-v2.jpg 1600w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1220px) calc(100vw - 60px), 1160px" width="1600" height="900" alt="八人全明星群像：金智恩、Ethan、Camille、Maya、Noah、Ana、佐藤悠介与林禾" fetchpriority="high" decoding="async"><div class="cast-poster-caption"><div class="eyebrow">LIFE VARIABLES / CHOOSE YOUR BEGINNING</div><h1>人生的变量</h1></div></div><div class="cast-intro-copy"><p class="intro-lead">如果，人生可以重选。<br>成为你向往的人，也可以从逆境或普通日常里，走出自己的路。</p><p class="intro-detail">有人递来一卷还没剪好的磁带，有人等着你签收一车货。年轻时常来往的人，也可能在你三十五岁那年再来敲门。</p><ul class="landing-facts" aria-label="当前可玩内容"><li>${E.characters.length}位人物 · ${E.characters.filter(c=>!c.hidden).length}位公开＋Robin隐藏人生</li><li>${new Set(E.characters.map(c=>c.country)).size}个国家 · 三类人生</li><li>18岁起步 · 至65岁</li><li>12次重大抉择＋专属日常</li><li>Save / Load · 独立人生分支</li></ul><div class="cast-actions"><button class="wide" data-action="random-all">全部已解锁人物随机（忽略筛选）</button><button class="wide" data-action="random-category">仅按当前类别随机（忽略其他筛选）</button>${state?'<button class="primary" data-action="begin">继续当前人生 →</button>':''}<button class="wide" data-action="random" ${cast.length?'':'disabled'}>在当前全部筛选结果中随机 ↻</button></div><p class="fine">${E.characters.length} 位人物 · ${available.length} 位已解锁。可按类别、国家、年代、性别筛选；随机模式的范围由你选择。</p><p class="fine">${available.some(c=>c.hidden)?'隐藏档案已开启：Robin可在普通与特殊人生中选择，也已加入随机范围。':'还有1位隐藏人物：<a href="robin.html">走完 Robin 从小学到2012年的七个路口</a>后解锁。未解锁人物不参加随机。'}</p><p class="fine">重大选择前可存档，读取后保留原分支，体验不同选择。青年篇结束后，可继续到35、50和65岁，读到属于这条分支的人生小传。</p></div></section><section aria-label="选择人物"><div class="cast-filters">${selectFilter('categoryFilter','人生类别',['全部','优势人生','逆境人生','普通与特殊人生'],categoryFilter)}${selectFilter('decadeFilter','出生年代',['全部','1950','1960','1970','1980','1990','2000'],decadeFilter)}${selectFilter('genderFilter','性别',['全部','男','女'],genderFilter)}<label>出生国家 <select id="countryFilter" aria-label="出生国家">${['全部',...new Set(available.map(c=>c.country))].map(t=>`<option ${t===countryFilter?'selected':''}>${esc(t)}</option>`).join('')}</select></label><span aria-live="polite">${cast.length} 位人物</span></div><div class="cast-grid">${cast.map(c=>`<article class="cast-card">${coverPortrait(c)}<div class="cast-copy"><small>${esc(c.country)} · ${c.birth} 年出生</small><h2>${esc(c.title)}</h2><strong>${esc(c.name)}</strong><p>${esc(c.goal)}</p><button class="wide" data-character="${c.id}">了解这段人生 →</button></div></article>`).join('')}</div>${cast.length?'':'<p class="empty">这个组合暂时没有已解锁人物，请切换类别或筛选。</p>'}</section><p class="fine">人物与个人经历为虚构。Robin为本人兴趣启发的平行人生，关系与经历是虚构。Robin 的18岁档案照由本人提供，角色封面以本人照片为底图，经 AI 换景修整。其他角色封面和群像海报为 AI 创作。</p>`;}
+function cover(){const cast=filteredCast(),available=availableCast();return `<section class="cast-intro cast-landing"><div class="cast-poster"><img ${LifeMotion.attributes(window.matchMedia?.("(max-width: 700px)")?.matches ? "assets/life-ensemble-v2-small.jpg" : "assets/life-ensemble-v2.jpg")} width="1600" height="900" alt="八人全明星群像：金智恩、Ethan、Camille、Maya、Noah、Ana、佐藤悠介与林禾" fetchpriority="high" decoding="async"><div class="cast-poster-caption"><div class="eyebrow">LIFE VARIABLES / CHOOSE YOUR BEGINNING</div><h1>人生的变量</h1></div></div><div class="cast-intro-copy"><p class="intro-lead">如果，人生可以重选。<br>成为你向往的人，也可以从逆境或普通日常里，走出自己的路。</p><p class="intro-detail">有人递来一卷还没剪好的磁带，有人等着你签收一车货。年轻时常来往的人，也可能在你三十五岁那年再来敲门。</p><ul class="landing-facts" aria-label="当前可玩内容"><li>${E.characters.length}位人物 · ${E.characters.filter(c=>!c.hidden).length}位公开＋Robin隐藏人生</li><li>${new Set(E.characters.map(c=>c.country)).size}个国家 · 三类人生</li><li>18岁起步 · 至65岁</li><li>12次重大抉择＋专属日常</li><li>Save / Load · 独立人生分支</li></ul><div class="cast-actions"><button class="wide" data-action="random-all">全部已解锁人物随机（忽略筛选）</button><button class="wide" data-action="random-category">仅按当前类别随机（忽略其他筛选）</button>${state?'<button class="primary" data-action="begin">继续当前人生 →</button>':''}<button class="wide" data-action="random" ${cast.length?'':'disabled'}>在当前全部筛选结果中随机 ↻</button></div><p class="fine">${E.characters.length} 位人物 · ${available.length} 位已解锁。可按类别、国家、年代、性别筛选；随机模式的范围由你选择。</p><p class="fine">${available.some(c=>c.hidden)?'隐藏档案已开启：Robin可在普通与特殊人生中选择，也已加入随机范围。':'还有1位隐藏人物：<a href="robin.html">走完 Robin 从小学到2012年的七个路口</a>后解锁。未解锁人物不参加随机。'}</p><p class="fine">重大选择前可存档，读取后保留原分支，体验不同选择。青年篇结束后，可继续到35、50和65岁，读到属于这条分支的人生小传。</p></div></section><section aria-label="选择人物"><div class="cast-filters">${selectFilter('categoryFilter','人生类别',['全部','优势人生','逆境人生','普通与特殊人生'],categoryFilter)}${selectFilter('decadeFilter','出生年代',['全部','1950','1960','1970','1980','1990','2000'],decadeFilter)}${selectFilter('genderFilter','性别',['全部','男','女'],genderFilter)}<label>出生国家 <select id="countryFilter" aria-label="出生国家">${['全部',...new Set(available.map(c=>c.country))].map(t=>`<option ${t===countryFilter?'selected':''}>${esc(t)}</option>`).join('')}</select></label><span aria-live="polite">${cast.length} 位人物</span></div><div class="cast-grid">${cast.map(c=>`<article class="cast-card">${cardPortrait(c)}<div class="cast-copy"><small>${esc(c.country)} · ${c.birth} 年出生</small><h2>${esc(c.title)}</h2><strong>${esc(c.name)}</strong><p>${esc(c.goal)}</p><button class="wide" data-character="${c.id}">了解这段人生 →</button></div></article>`).join('')}</div>${cast.length?'':'<p class="empty">这个组合暂时没有已解锁人物，请切换类别或筛选。</p>'}</section><p class="fine">人物与个人经历为虚构。Robin为本人兴趣启发的平行人生，关系与经历是虚构。Robin 的18岁档案照由本人提供，角色封面以本人照片为底图，经 AI 换景修整。其他角色封面和群像海报为 AI 创作。</p>`;}
 function stageAlbum(character) {
   const stages = stageAlbums[character.id];
   if (!stages) return '';
   const photos = stages.map(stage => {
     const caption = stage.age + '岁 · ' + stage.label;
     return `<figure><img loading="lazy" decoding="async" width="${stage.width}" height="${stage.height}"
-      src="assets/stages/${esc(stage.file)}" alt="${esc(character.name)}，${esc(caption)}"
+      ${LifeMotion.attributes("assets/stages/"+esc(stage.file))} alt="${esc(character.name)}，${esc(caption)}"
       data-portrait="assets/${esc(character.image)}"><figcaption>${esc(caption)}</figcaption></figure>`;
   });
   return `<details class="stage-album"><summary>成长相册 · 6 张照片</summary>
@@ -79,12 +84,12 @@ function profile(){
  if(state.later){
    const age=laterAge(state),images=stageAlbums[c?.id]||[];
    const image=images.find(x=>x.age===age);
-   return `<aside class="profile"><div class="profile-photo">${image?`<img src="assets/stages/${esc(image.file)}" alt="${esc(image.label)}"><span class="photo-label">${age}岁 · 一种可能的留影</span>`:portrait(c,state.name)}</div><div class="profile-body"><h2>${esc(state.name)}</h2><p>${state.birthYear+age}年 · ${age}岁</p>${c.hidden?'<small>照片摄于18岁 · 本人提供</small>':''}</div></aside>`;
+   return `<aside class="profile"><div class="profile-photo">${image?`<img ${LifeMotion.attributes("assets/stages/"+esc(image.file))} alt="${esc(image.label)}"><span class="photo-label">${age}岁 · 一种可能的留影</span>`:portrait(c,state.name)}</div><div class="profile-body"><h2>${esc(state.name)}</h2><p>${state.birthYear+age}年 · ${age}岁</p>${c.hidden?'<small>照片摄于18岁 · 本人提供</small>':''}</div></aside>`;
  }
  const imageAt25=stageAlbums[c?.id]?.[0];
  const roleAt25={ethan73:/演员|演艺|表演/,chen01:/设计|产品|品牌/,noah73:/音乐|唱|乐手/,maya94:/演员|表演/,yusuke91:/技术|研发|工程|维修/,jieun97:/集团|文化项目/,lukas89:/出版|编辑/,camille08:/游泳|运动员/,lin01:/学|研究/,sam73:/维修|技工/,ruth73:/洗衣/,aki91:/维修|技术/,seo97:/账|仓库/,ana94:/跑|田径/,zhixia01:/声音|音频|录音/};
  const useStage=imageAt25&&E.ageOf(state)>=25&&E.ageOf(state)<30&&roleAt25[c.id]?.test(state.role);
- const picture=useStage?`<img src="assets/stages/${esc(imageAt25.file)}" alt="${esc(imageAt25.label)}">`:portrait(c||{image:'ethan.jpg'},state.name);
+ const picture=useStage?`<img ${LifeMotion.attributes("assets/stages/"+esc(imageAt25.file))} alt="${esc(imageAt25.label)}">`:portrait(c||{image:'ethan.jpg'},state.name);
  return `<aside class="profile"><div class="profile-photo">${picture}<span class="photo-label">${c?.hidden?'18岁档案照 · 本人提供':useStage?'二十五岁时的留影':'十八岁时的档案照'}</span></div>
  <div class="profile-body"><h2>${esc(state.name)}</h2><p class="sub">${esc(state.city)} · ${E.ageOf(state)}岁</p><p>${esc(state.role)}</p></div></aside>`;
 }
@@ -95,9 +100,9 @@ function story(){
    return `<span class="scene-label">${esc(record.date)}</span><h1>${esc(record.title)}</h1><blockquote class="result-quote">${esc(record.decision)}</blockquote><p class="narrative">${esc(state.lastResult)}</p><button class="primary" data-action="next">${state.turns>=LIMIT?'回望这一章':'翻到下一页'}</button>`;
  }
  const scene=E.getScene(state),art=eventArt(scene,state.characterId);
- return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],motionPaused)}
+ return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],!LifeMotion.playing())}
  <p class="narrative">${esc(scene.text)}</p><div class="choice-heading">你会怎么做？</div>
- <div class="choices" data-paused="${motionPaused}">${scene.choices.map((c,i)=>{
+ <div class="choices" data-paused="${!LifeMotion.playing()}">${scene.choices.map((c,i)=>{
    if(c.require&&!c.require(state))return '';
    return `<button class="choice" data-choice="${i}">${choiceMark(scene,state.characterId,i,art?.[i+1]||c.media,c.label)}<span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
  }).join('')}</div><div class="scene-tools"><button class="quiet" data-action="saves">在这里存档 ／ 读取存档</button>${scene.source?`<a href="${esc(scene.source)}" target="_blank" rel="noopener noreferrer">时代资料</a>`:''}</div>`;
@@ -137,7 +142,7 @@ function biography(){
 function laterPage(){
  const sc=LifeLater.scene(state);
  if(!sc)return biography();
- return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices" data-paused="${motionPaused}">${sc.options.map((o,i)=>`<button class="choice" data-later="${esc(o.id)}">${choiceMark(sc,state.characterId,i,null,o.label)}<span class="choice-text">${esc(o.label)}</span></button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
+ return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices" data-paused="${!LifeMotion.playing()}">${sc.options.map((o,i)=>`<button class="choice" data-later="${esc(o.id)}">${choiceMark(sc,state.characterId,i,null,o.label)}<span class="choice-text">${esc(o.label)}</span></button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
 }
 function ending(){
  if(state.later)return laterPage();
@@ -164,11 +169,11 @@ function render() {
 $('app').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.action==='scene-motion'){
-   motionPaused=!motionPaused;
+   const motionPaused=LifeMotion.playing();
+   LifeMotion.setPaused(motionPaused);
    b.closest('.scene-heading').dataset.paused=String(motionPaused);
    b.closest('.story')?.querySelector?.('.choices')?.setAttribute('data-paused',String(motionPaused));
    b.textContent=motionPaused?'播放动图':'暂停动图';
-   try{soundStorage?.setItem('life_scene_motion',motionPaused?'paused':'playing');}catch{}
    return;
  }
  if(b.dataset.action==='later-start'&&LifeLater.eligible(state)&&!state.later){

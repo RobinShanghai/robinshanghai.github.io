@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const engine = require('../life/story-engine');
 const dir = __dirname + '/../life/';
 const art = vm.createContext({esc: x => x});
+vm.runInContext(fs.readFileSync(dir + 'motion-images.js', 'utf8'), art);
 vm.runInContext(fs.readFileSync(dir + 'scene-art.js', 'utf8'), art);
 
 test('every opening has a scene and a thumbnail for each action', () => {
@@ -73,7 +74,11 @@ test('all sixteen playable openings render a pausable motion layer',()=>{
     const scene=engine.getScene(engine.createCharacter(c.id,715));
     const key=art.eventArt(scene,c.id)[0];
     const html=art.sceneHeading(scene.title,key,true);
-    assert.match(html,/class="scene-motion"/,c.name);
+    const still = art.scenePhoto(key);
+    assert.ok(html.includes('src="' + still + '"'), c.name);
+    const playing = art.sceneHeading(scene.title, key);
+    assert.ok(playing.includes('src="' + still.replace('.jpg', '.gif') + '"'), c.name);
+    assert.ok(fs.existsSync(dir + still.replace('.jpg', '.gif')), c.name);
     assert.match(html,/播放动图/,c.name);
   }
 });
@@ -84,4 +89,20 @@ test('choices carry decorative action-specific animated strokes',()=>{
   assert.match(icon('与朋友合作'),/icon-partner/);
   assert.match(icon('暂缓交新样'),/icon-pause/);
   assert.match(icon('留下钥匙'),/aria-hidden="true".*action-detail/);
+});
+
+test('each original photograph has a playable GIF companion', () => {
+  function inspect(folder) {
+    for (const entry of fs.readdirSync(folder, {withFileTypes: true})) {
+      const path = folder + '/' + entry.name;
+      if (entry.isDirectory()) inspect(path);
+      else if (/\.(jpg|webp)$/i.test(entry.name)) {
+        const data = fs.readFileSync(path.replace(/\.(jpg|webp)$/i, '.gif'));
+        assert.equal(data.toString('ascii', 0, 6), 'GIF89a', path);
+        assert.ok(data.includes(Buffer.from('NETSCAPE2.0')), path);
+        assert.equal(data[data.length - 1], 0x3b, path);
+      }
+    }
+  }
+  inspect(dir + 'assets');
 });

@@ -92,3 +92,8 @@
 @keyframes compass-settle{0%,75%,100%{transform:rotate(0)}28%{transform:rotate(-22deg)}48%{transform:rotate(9deg)}}
 @keyframes voice-wave{0%,75%,100%{opacity:.55}28%{opacity:1;transform:scale(1.18)}52%{opacity:.7;transform:scale(.94)}}
 @keyframes join-hands{0%,80%,100%{stroke-dashoffset:0}25%{stroke-dashoffset:1}55%{stroke-dashoffset:0}}
+
+.action-icon img { display:none; width:22px; height:22px }
+.action-icon[data-animated="true"]:has(img) svg { display:none }
+.action-icon[data-animated="true"] img { display:block }
+.action-icon .action-detail { animation:none }

@@ -124,7 +124,7 @@ test('normal page controls carry a youth save through all three later checkpoint
 test('animated scenes respect pause across reloads without advancing a turn',()=>{
  const b=browser('?character=noah73');
  b.click({action:'start-character'});
- a.match(b.node('app').innerHTML,/class="turn-reel"/);
+ a.match(b.node('app').innerHTML,/src="assets\/scene-studio\.gif"/);
  const turn=vm.runInContext('state.turns',b.ctx);
  const header={dataset:{}}, button={dataset:{action:'scene-motion'},closest:()=>header};
  b.node('app').listeners.click({target:{closest:()=>button}});
