@@ -34,3 +34,4 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 - 接续 main 的 347afe528ec91b8a9f89a3e8c68f24923e85fb27。16 位既有人物各自沿用青年篇的一位亲友。青年期实际增进交情后，35 岁多一个见面的选择；接下后，50 岁有四种回应，65 岁按回应开放不同的回顾行动，选择及错过的机会写入人生小传。
 - 规则在 life/old-friends.js、life/later-life.js，新进入中晚年时由 life/app.js 开启。已经进入中晚年的旧档继续使用原选项。入口更新在 life/index.html 与根 index.html。沿用现有图片。Robin 的老友剧情属于虚构平行人生，自述短篇另行保留。
 - 验证：tests/life-old-friends.test.cjs、life-later.test.cjs、life-cast16.test.cjs 合计 15 项通过。16 人均由正常青年选项达到邀约条件，覆盖 320 种新路线组合、旧中晚年存档、读档分支与传记。发布提交按标题查找 Add returning friends and branching reunions in later life；公开部署状态见对应 Pages 运行。
+- 发布提交 9902cc7ebe23d060d03d5e91175be967fc5e0297，GitHub Pages 46243831922 成功。公开浏览器已从陈晓雨选角走到青年合伙、35岁探访、50岁婉拒、65岁谈起缺席并生成人生小传。本轮未做实体手机测试。重逢模块已完成；若继续此线，从 old-friends.js 和对应测试续作。
