@@ -75,7 +75,7 @@ test('browser script order, locked navigation, three random pools and Robin star
  H.unlock(b.storage,R.replay([0,1,2,3]),R.valid);
  const open=browser('?character=robin05',b.storage);a.match(open.node('app').innerHTML,/如果，Robin从这里重新选择/);
  a.match(open.node('app').innerHTML,/portrait-robin-cover.webp/);
- a.match(open.node('app').innerHTML,/据本人照片修整的角色封面/);
+ a.match(open.node('app').innerHTML,/画室窗边，手持速写本的半身像/);
  open.click({action:'start-character'});a.equal(vm.runInContext('state.characterId',open.ctx),'robin05');a.match(open.node('app').innerHTML,/18岁档案照 · 本人提供/);
  open.click({choice:'0'});a.equal(vm.runInContext('state.phase',open.ctx),'result');open.node('exitBtn').onclick();a.match(open.node('app').innerHTML,/16 位已解锁/);
  open.click({action:'begin'});a.equal(vm.runInContext('state.turns',open.ctx),1);

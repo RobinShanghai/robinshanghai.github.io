@@ -60,3 +60,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.8 · Robin 封面换景
 接续 5fbb76a。以戴耳机的真人封面为底图，更换为暖光画室背景并增强细节，输出1254×1254 WebP。封面说明注明 AI 修整；自述篇及18岁档案原照沿用上一版。修改 life/assets/portrait-robin-cover.webp、life/app.js、life/index.html 与 tests/life-cast16.test.cjs。人物与肖像测试12项通过。
+
+## V3.2.9 · Robin 画室半身像
+Robin 选定 A 版「画室窗边」。选角卡与人物详情共用 1254×1254 WebP 半身像，图注标明据本人照片 AI 创作。更新 life/assets/portrait-robin-cover.webp、life/app.js、life/index.html 及 tests/life-cast16.test.cjs。人物与肖像定向测试 12 项通过。提交标题为 Publish Robin's selected waist-up art studio portrait；对应 Pages 运行可核对部署状态。
