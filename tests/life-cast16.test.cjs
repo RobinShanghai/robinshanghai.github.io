@@ -74,14 +74,15 @@ test('browser script order, locked navigation, three random pools and Robin star
  for(const action of ['random-all','random-category','random']){vm.runInContext("categoryFilter='普通与特殊人生';Math.random=()=>0.999999;",b.ctx);b.click({action});a.notEqual(vm.runInContext('selected',b.ctx),'robin05');b.click({action:'browse'});}
  H.unlock(b.storage,R.replay([0,1,2,3]),R.valid);
  const open=browser('?character=robin05',b.storage);a.match(open.node('app').innerHTML,/如果，Robin从这里重新选择/);
- open.click({action:'start-character'});a.equal(vm.runInContext('state.characterId',open.ctx),'robin05');a.match(open.node('app').innerHTML,/平行人生身份卡/);
+ open.click({action:'start-character'});a.equal(vm.runInContext('state.characterId',open.ctx),'robin05');a.match(open.node('app').innerHTML,/18岁档案照 · 本人提供/);
  open.click({choice:'0'});a.equal(vm.runInContext('state.phase',open.ctx),'result');open.node('exitBtn').onclick();a.match(open.node('app').innerHTML,/16 位已解锁/);
  open.click({action:'begin'});a.equal(vm.runInContext('state.turns',open.ctx),1);
  const resumed=browser('',b.storage);a.equal(vm.runInContext('state.characterId',resumed.ctx),'robin05');a.equal(vm.runInContext('state.turns',resumed.ctx),1);
 });
-test('new portrait is optimized JPEG, hidden identity is explicitly not a real likeness',()=>{
+test('new portrait is optimized JPEG, Robin uses his supplied age-18 portrait',()=>{
  const c=E.characters.find(c=>c.id==='zhixia01'),buf=fs.readFileSync(__dirname+'/../life/assets/'+c.image);a.equal(buf.readUInt16BE(0),0xffd8);a.ok(buf.length<120000);
- a.equal(E.characters.find(c=>c.id==='robin05').image,null);
+ const photo=E.characters.find(c=>c.id==='robin05').image;
+ a.equal(photo,'portrait-robin-age18.jpg');a.equal(fs.readFileSync(__dirname+'/../life/assets/'+photo).readUInt16BE(0),0xffd8);
  const html=fs.readFileSync(__dirname+'/../life/robin.html','utf8');a.ok(html.indexOf('hidden-character.js')<html.indexOf('src="robin-origins.js'));
 });
 test('completed existing Robin short saves unlock through UI; storage failure never redirects',()=>{

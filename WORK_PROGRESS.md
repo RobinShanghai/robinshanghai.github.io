@@ -48,3 +48,6 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 ## V3.2.4 · 选项图标
 接续 61e775c。life/scene-art.js、app.js、style.css 将行动图标接入青年事件、日常和中晚年选择，画出声波、翻页笔画、信封折线等局部动效，保留整行文字和原选择条件。支持减少动态和暂停。life/index.html 更新缓存。验收入口 tests/life-media.test.cjs 与 life-cast16.test.cjs。
 18项媒体、界面与叙事测试通过。发布提交标题 Animate action icons on story choices。
+
+## V3.2.5 · Robin 的18岁档案照
+接续 549d26c。本人授权公开的 400×300 原照已接入 Robin 自述篇首页、解锁后的人物档案与游戏头像。JPEG 像素逐一比对一致，发布副本移除 EXIF 与文件备注。中晚年显示档案照时另标拍摄年龄。修改 life/assets/portrait-robin-age18.jpg、cast-additions.js、app.js、index.html、robin.html、robin-origins.js 及两项测试文件。人物、旧档、解锁及自述篇测试共14项通过。提交标题 Publish Robin's supplied age-18 archive portrait。

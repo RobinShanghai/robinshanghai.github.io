@@ -1,7 +1,7 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs');
 const E=require('../life/story-engine.js'),S=require('../life/saves.js');
 const manifest=require('../life/assets/PORTRAIT_ASSET_MANIFEST.json');
-test('15 public characters have distinct portraits; hidden Robin uses an identity card',()=>{
+test('15 public characters have distinct portraits',()=>{
   const publicCast=E.characters.filter(c=>!c.hidden);a.equal(publicCast.length,15);
   a.equal(new Set(publicCast.map(c=>c.image)).size,15);
   for(const c of publicCast)a.match(c.image,/^[\w-]+\.jpg$/);
