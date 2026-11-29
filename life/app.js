@@ -160,9 +160,11 @@ $('app').addEventListener('click',event=>{
  if(b.dataset.action==='later-start'&&LifeLater.eligible(state)&&!state.later){
    state.later=[];
    state.flags.friendVisits='1';
+   state.flags.distanceVersion='1';
    if(!save()){
      delete state.later;
      delete state.flags.friendVisits;
+     delete state.flags.distanceVersion;
    }else checkpoint();
    render();return;
  }

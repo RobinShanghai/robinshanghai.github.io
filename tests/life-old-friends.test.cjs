@@ -72,3 +72,21 @@ test('loading the invitation again preserves the original biography and the same
   assert.deepEqual(vault.view().branches.map(b=>b.state.later), [s.later, fork.later]);
   assert.notEqual(L.records(s).at(-1).result, L.records(fork).at(-1).result);
 });
+
+test('private exchanges require the new chapter and leave different keepsakes for each correspondent', () => {
+  const endings = new Set();
+  for (const id of ['chen01','ethan73','ruth73','robin05']) {
+    const s=finishYouth(id);
+    s.flags.friendVisits='1';
+    s.later=['visit','byPost','original'];
+    assert.equal(L.valid(s),false);
+    s.flags.distanceVersion='1';
+    assert.ok(L.valid(s));
+    endings.add(L.records(s).at(-1).result);
+    const restored=JSON.parse(JSON.stringify(s));
+    assert.deepEqual(L.records(restored),L.records(s));
+    s.later=['visit','attend','original'];
+    assert.equal(L.valid(s),false);
+  }
+  assert.equal(endings.size,4);
+});

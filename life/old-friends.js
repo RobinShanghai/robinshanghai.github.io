@@ -70,6 +70,41 @@ const visits = {
     '去坐最靠门的位置，把手机收起来', '陆川念了半页就停了。你们当真去吃了饭。那半页后来有没有念完，你没追问。',
     '陆川说那半页只想周六读，下次就只吃饭。你把两个约分开记了。', '陆川寄来的纸上只有面馆的新地址，背面没有台词。')
 };
+// Only materials the correspondent is willing to share can leave the meeting.
+const distanceWork = {
+  chen01:{
+    offer:'沈宁又补了一句：“客人不愿意拍照。你要是来不了，我倒有两件废样，寄过去给你试拆？”',
+    action:'收下废样，单手试扣，把自己的困难写回去',
+    result:'你寄回两张纸样，在够不到的那颗扣子旁打了个孔。沈宁用了这个记号，也在旁边注明：这只是你的手试出来的。',
+    later:'多年后，沈宁把两件试样摊在桌上。你标的孔还在，旁边又多了三个，离得都不一样远。',
+    decision:'把四个孔一起留在样板上',
+    ending:'你差点把最初那个孔描得最重，想了想，给四个孔各穿了一截同样长的线。'
+  },
+  ethan73:{
+    offer:'Ben 又来了一张明信片：“照片不能寄给你。能替我试试这张撤回许可的回条吗？我得知道人家收到底片以后，还要跑几趟。”',
+    action:'只试走退片手续，把最费事的一步寄给 Ben',
+    result:'你拿一只空信封走了一遍，才发现不留家庭地址就填不完回条。Ben 添上了约地点当面领的一栏。',
+    later:'Ben 翻出一叠退片回条。好几个人只写了碰面地点，你始终不知道他们是谁。',
+    decision:'把没写姓名的那几栏原样装订',
+    ending:'两个人在台灯下对齐了纸边。有人在公车终点领走过一卷底片，这就是你们留下的全部记录。'
+  },
+  ruth73:{
+    offer:'Joan 在信末画了几道横线：“你记得第一次排班时最怕什么吗？写给我就好。我想自己在会上说。”',
+    action:'把当初最难开口的话写给 Joan，由她决定用不用',
+    result:'你写的是“有空也可能想歇一晚”。Joan 没在会上念，只在自己的日历上把第一个空夜涂了颜色。',
+    later:'Joan 给你看日历上的色块。那封信还夹在旧封皮里，从来没有传阅过。',
+    decision:'把信还给 Joan，让她自己收着那一晚',
+    ending:'Joan 把信折回原样。你们出门散步，她没有告诉你那个空下来的晚上做了什么。'
+  },
+  robin05:{
+    offer:'陆川又说：“稿子先别问我要。你要也有念不出口的东西，我们一人写半页，哪天碰头了交换。”',
+    action:'自己写半页，到下次吃面时交换',
+    result:'两张纸都没有标题。陆川在你的纸背上写了日期，说好只让彼此读。',
+    later:'再见时，陆川带来了你写的那半页。他问，要不要把各自的原稿拿回去。',
+    decision:'交换回各自的原稿，也把那天的日期留下',
+    ending:'你拿回自己的半页，背面多了对方当年写的日期。陆川收起另一张；这段话只在一张饭桌上念过。'
+  }
+};
 function available(s) {
   return s.flags.friendVisits === '1' && s.relations[1]?.closeness >= 75 && !!visits[s.characterId];
 }
@@ -81,7 +116,9 @@ function meeting(s, context) {
     {id:'listen', label:'约前一晚聊一会儿，把当天留给对方安排', result:'你们在前一晚通了电话。'+person+'把最难启齿的那句话试着说了一遍。第二天，是另一个人在现场。'},
     {id:'decline', label:'坦白这次不想参与，也不让对方等答复', result:person+'回了一句：“知道了，我来安排。”往后一阵子，你们互问近况时都绕开了这件事。'}
   ];
-  return {title:person+'有一件事想托你',text:v.firstVisit+'\n十五年后，'+v.request, options:choices};
+  const extra=s.flags.distanceVersion==='1' && distanceWork[s.characterId];
+  if(extra)choices.push({id:'byPost',label:extra.action,result:extra.result});
+  return {title:person+'有一件事想托你',text:v.firstVisit+'\n十五年后，'+v.request+(extra?'\n'+extra.offer:''), options:choices};
 }
 function reunion(s, response) {
   const person=s.relations[1].name, news=visits[s.characterId].news;
@@ -91,7 +128,8 @@ function reunion(s, response) {
     listen:'你只听过事情发生前的那个夜晚。隔了这些年，'+person+'才把第二天的经过慢慢讲完。',
     decline:'你们有一阵没提这件事。隔了这些年再问，'+person+'先说了当时在场的另一个人。'
   };
-  const memory=voices[response];
+  const extra=distanceWork[s.characterId];
+  const memory=response==='byPost'?extra.later:voices[response];
   const followups={
     attend:{id:'witness',label:'补上那天在场的人才知道的一件小事',result:'你记得快收场时还有一个人帮着收拾。'+person+'接过话头，终于把那个人的事也讲了一遍。'},
     reschedule:{id:'keepDate',label:'当场翻开日历，约一次两人都方便的见面',result:'你们各自报了两个日子，这才发现空闲从来不在同一天。最后约的是一顿早饭，谁也不用整天空等。'},
@@ -103,7 +141,7 @@ function reunion(s, response) {
     {id:'today',label:'把旧事放下，问对方这阵子过得怎样',result:news+' 你们只聊了一会儿旧事，余下的时间留给了今天。'},
     {id:'privateNote',label:'写下自己的感受，自己保管',result:memory+' 那一页只进了自己的手记。'},
     {id:'thanks',label:'把当时没说出口的一句感谢亲口说出来',result:news+' 你说起当时一直记得的小事。这一次，对方亲耳听到了。'},
-    followups[response]
+    response==='byPost'?{id:'original',label:extra.decision,result:extra.ending}:followups[response]
   ]};
 }
 const api={visits,available,meeting,reunion};
