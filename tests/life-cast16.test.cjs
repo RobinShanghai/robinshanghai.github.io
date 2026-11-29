@@ -98,3 +98,22 @@ test('completed existing Robin short saves unlock through UI; storage failure ne
   if(blocked)a.match(node('robinApp').innerHTML,/保存失败/);
  }
 });
+test('normal page controls carry a youth save through all three later checkpoints',()=>{
+ const game=browser('?character=chen01');
+ const html=()=>game.node('app').innerHTML;
+ game.click({action:'start-character'});
+ let steps=0;
+ while(!html().includes('data-action="later-start"')){
+   a.ok(steps++<45);
+   const choice=html().match(/data-choice="(\d+)"/);
+   game.click(choice?{choice:choice[1]}:{action:'next'});
+ }
+ game.click({action:'later-start'});
+ for(const id of ['small','adapt','gift']){
+   a.ok(html().includes('data-later="'+id+'"'));
+   game.click({later:id});
+ }
+ a.match(html(),/人生小传/);
+ const resumed=browser('',game.storage);resumed.click({action:'begin'});
+ a.match(resumed.node('app').innerHTML,/从十八岁起的全部经历/);
+});

@@ -139,6 +139,16 @@ function apply(s, c, step, ch, scene) {
     }
     return {...scene,title:item.title,text:item.situation,media:item.media,choices};
   }
+  if(step===7&&s.flags.reflectionVersion==='1'&&scene.choices.filter(o=>!o.require||o.require(s)).length<6){
+    const earlier=(s.probabilityLog||[]).find(r=>r.node<step&&['failure','loss','success','breakthrough'].includes(r.outcome));
+    if(earlier){
+      const failed=['failure','loss'].includes(earlier.outcome);
+      const extra=failed
+        ? ch('先拿上次没通过的材料，换一次同行复核',{skills:6,network:3,freedom:-3},'原本回绝你的人圈出一处外行看不见的要求。你放过了这一轮报名，把那张有批注的纸收进包里。',{flag:{learnedResponse:'verify'},months:3})
+        : ch('用上次留下的好名声替新人作介绍，把话讲到担保之前',{network:6,family:2,stress:4},'介绍信送出去了。后来对方一遇到麻烦就先找你，你不得不说清哪些事自己也做不了主。',{flag:{learnedResponse:'introduce'},months:3});
+      return {...scene,choices:[...scene.choices,extra]};
+    }
+  }
   const invitation=item[s.flags.invitation];
   if (step===5 && Array.isArray(invitation)) {
     const social=s.flags.invitation==='social';
