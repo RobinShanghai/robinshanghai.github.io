@@ -77,3 +77,11 @@ test('all sixteen playable openings render a pausable motion layer',()=>{
     assert.match(html,/播放动图/,c.name);
   }
 });
+
+test('choices carry decorative action-specific animated strokes',()=>{
+  const icon=(label)=>art.choiceMark({},'chen01',0,null,label);
+  assert.match(icon('寄回一封信'),/icon-reply/);
+  assert.match(icon('与朋友合作'),/icon-partner/);
+  assert.match(icon('暂缓交新样'),/icon-pause/);
+  assert.match(icon('留下钥匙'),/aria-hidden="true".*action-detail/);
+});

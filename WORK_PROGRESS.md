@@ -44,3 +44,7 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 
 ## V3.2.3 · 全员动态开场
 接续 7aa2022。新增摄影、打版、维修、办公室、教室、餐桌与跑道七类照片的局部循环。复用原场景图与暂停偏好，全部16人开场（含隐藏Robin平行人生）可触发。修改 life/scene-art.js、style.css、index.html 与 tests/life-media.test.cjs。媒体与界面测试15项通过。提交标题 Animate scene photos across all character openings。
+
+## V3.2.4 · 选项图标
+接续 61e775c。life/scene-art.js、app.js、style.css 将行动图标接入青年事件、日常和中晚年选择，画出声波、翻页笔画、信封折线等局部动效，保留整行文字和原选择条件。支持减少动态和暂停。life/index.html 更新缓存。验收入口 tests/life-media.test.cjs 与 life-cast16.test.cjs。
+18项媒体、界面与叙事测试通过。发布提交标题 Animate action icons on story choices。

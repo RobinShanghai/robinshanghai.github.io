@@ -93,9 +93,9 @@ function story(){
  const scene=E.getScene(state),art=eventArt(scene,state.characterId);
  return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],motionPaused)}
  <p class="narrative">${esc(scene.text)}</p><div class="choice-heading">你会怎么做？</div>
- <div class="choices">${scene.choices.map((c,i)=>{
+ <div class="choices" data-paused="${motionPaused}">${scene.choices.map((c,i)=>{
    if(c.require&&!c.require(state))return '';
-   return `<button class="choice" data-choice="${i}"><span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
+   return `<button class="choice" data-choice="${i}">${choiceMark(scene,state.characterId,i,art?.[i+1]||c.media,c.label)}<span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
  }).join('')}</div><div class="scene-tools"><button class="quiet" data-action="saves">在这里存档 ／ 读取存档</button>${scene.source?`<a href="${esc(scene.source)}" target="_blank" rel="noopener noreferrer">时代资料</a>`:''}</div>`;
 }
 function laterAge(s){
@@ -133,7 +133,7 @@ function biography(){
 function laterPage(){
  const sc=LifeLater.scene(state);
  if(!sc)return biography();
- return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices">${sc.options.map(o=>`<button class="choice" data-later="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
+ return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices" data-paused="${motionPaused}">${sc.options.map((o,i)=>`<button class="choice" data-later="${esc(o.id)}">${choiceMark(sc,state.characterId,i,null,o.label)}<span class="choice-text">${esc(o.label)}</span></button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
 }
 function ending(){
  if(state.later)return laterPage();
@@ -162,6 +162,7 @@ $('app').addEventListener('click',event=>{
  if(b.dataset.action==='scene-motion'){
    motionPaused=!motionPaused;
    b.closest('.scene-heading').dataset.paused=String(motionPaused);
+   b.closest('.story')?.querySelector?.('.choices')?.setAttribute('data-paused',String(motionPaused));
    b.textContent=motionPaused?'播放动图':'暂停动图';
    try{soundStorage?.setItem('life_scene_motion',motionPaused?'paused':'playing');}catch{}
    return;

@@ -235,10 +235,27 @@ const openingActions = {
   zhixia01:['study','work','partner','home'], robin05:['perform','perform','craft','home']
 };
 
-function choiceMark(scene, characterId, index, media) {
-  const action = scene.id === 'character_0' && openingActions[characterId]?.[index];
-  const path = actionSymbols[action] || sceneSymbols[media];
-  if (!path) return String.fromCharCode(65 + index);
-  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+// A short second stroke carries the motion; the main silhouette stays legible.
+const actionDetails={
+  perform:'M18 6q3 3 0 6', study:'M5 9l4 1m6 0 4-1', partner:'M10 10h4',
+  work:'M10 13h4', home:'M10 15h4', explore:'M9 15l2-5 4-2-2 5z',
+  craft:'M9 20h9', train:'M2 8h4m-5 4h3',
+  reply:'M4 6l8 7 8-7', pause:'M9 9v6m6-6v6', next:'M9 12h7'
+};
+const extraSymbols={
+  reply:'M3 5h18v14H3z',pause:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z',
+  next:'M4 12h14m-5-5 5 5-5 5'
+};
+const actionWords=[
+  ['reply',/信|留言|寄|电话|短信/],['pause',/婉拒|暂停|谢绝|休息|暂缓|拒绝/],
+  ['perform',/演出|试镜|试戏|排练|唱|舞台|录音/],['study',/进修|读书|练习|学徒|学习|上课/],
+  ['partner',/合伙|共同|同伴|一起|轮班|合作/],['home',/家人|家里|照顾|晚饭/],
+  ['train',/训练|比赛|跑道/],['craft',/设计|画|打样|制作|修理/],
+  ['work',/工作|报酬|订单|工钱|签约/],['explore',/探索|旅行|走一趟/]
+];
+function choiceMark(scene, characterId, index, media, label='') {
+  const sceneActions={camera:'craft',studio:'perform',theatre:'perform',school:'study',electronics:'craft',design:'craft',office:'work',pool:'train',track:'train',home:'home',street:'explore',cafe:'partner'};
+  const kind=(scene.id==='character_0' && openingActions[characterId]?.[index])
+    ||actionWords.find(([,pattern])=>pattern.test(label))?.[0]||sceneActions[media]||'next';
+  return `<span class="action-icon icon-${kind}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${actionSymbols[kind]||extraSymbols[kind]}"/><path class="action-detail" pathLength="1" d="${actionDetails[kind]}"/></svg></span>`;
 }
