@@ -27,3 +27,5 @@ robin.html 新开七个路口，止于2012年。真实路线按本人自述；�
 - 完成16份中晚年个人场景、50岁专属行动及65岁落款，复用已有分龄相册。新开局的青年申请结果可触发核验或引荐，形成后续信任和行为变化。家庭支持、可动用储备、可轮班的关系与外部变动共同改变50岁能接下的事和失去的机会。
 - Robin 新增实际可选路线、代价、同起点复盘；不新增真实个人经历。功能入口为 life/robin.html，测试为 tests/life-robin-origins.test.cjs。
 - 验收：89项测试通过。覆盖16人的每条中晚年组合、连续三个检查点、35岁→50岁→65岁→人生小传的正常界面入口、重载恢复、旧青年流程与Robin旧短篇。后续从 life/later-stories.js、later-life.js、app.js 和 tests/life-later.test.cjs 继续。公网站点的本次发布提交标题为 Add branching midlife, retirement biographies and Robin route comparisons。
+
+- 游戏提交 227d7c56bf37f8617afd0505bbd45ca10833b151，Pages 46211242363 成功。公开浏览器实测陈晓雨从选角、12次青年抉择和日常，经35岁小批量修补、50岁追索打版署名、65岁留存公开页，生成完整小传；Robin 新版七节点入口已核对。
