@@ -15,3 +15,6 @@
 | 待完成 | 阶段局部动作、低可见度场景、交互与公开桌面和移动视口验收。Robin 自述篇与平行篇分别保留已确认的真人素材。 |
 
 历史提交可按上述 SHA 查看。后续批次在本页追加具体路径、核验结果及断点。
+### 第一批 · 18 张成长动画
+
+核查记录提交 `14c763d`。替换 `life/assets/stages/portraits/{aki91,ana94,camille08}/*.gif`，三个角色各 6 张。按每张原图的脸和眼睑位置制作轻微抬头、眨眼，背景固定。逐帧核验 18/18；每张 12 帧，循环，总计 4,358,353 字节。保留静态原图。剩余 72 张。提交标题：Animate the first 18 stage portraits with localized eyelid and head motion。
