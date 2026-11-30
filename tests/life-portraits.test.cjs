@@ -1,10 +1,10 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs');
 const E=require('../life/story-engine.js'),S=require('../life/saves.js');
 const manifest=require('../life/assets/PORTRAIT_ASSET_MANIFEST.json');
-test('15 public characters have distinct portraits',()=>{
-  const publicCast=E.characters.filter(c=>!c.hidden);a.equal(publicCast.length,15);
-  a.equal(new Set(publicCast.map(c=>c.image)).size,15);
-  for(const c of publicCast)a.match(c.image,/^[\w-]+\.jpg$/);
+test('all 16 characters have distinct portraits',()=>{
+  const cast=E.characters;a.equal(cast.length,16);
+  a.equal(new Set(cast.map(c=>c.image)).size,16);
+  for(const c of cast)a.match(c.image,/^[\w-]+\.jpg$/);
   a.equal(manifest.assets.length,6);
   for(const asset of manifest.assets){
     a.equal(E.characters.find(c=>c.id===asset.characterId).image,asset.file);

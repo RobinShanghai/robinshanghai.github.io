@@ -1,20 +1,13 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const E=require('../life/story-engine.js'),B=require('../life/character-engine.js'),S=require('../life/saves.js'),H=require('../life/hidden-character.js'),R=require('../life/robin.js');
+const E=require('../life/story-engine.js'),B=require('../life/character-engine.js'),S=require('../life/saves.js'),R=require('../life/robin.js');
 const ids=['zhixia01','robin05'],copy=x=>JSON.parse(JSON.stringify(x));
 function storage(){const data=new Map();return{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),data};}
 function advance(s,i=0){const sc=E.getScene(s);if(sc.choices[i]?.require&&!sc.choices[i].require(s))i=sc.choices.findIndex(c=>!c.require||c.require(s));E.choose(s,i);a.equal(s.phase,'result');a.ok(E.validateCharacter(s));E.next(s);a.ok(E.validateCharacter(s));}
 function reach(s,n,route=0){while(s.turns<n||s.storyActive)advance(s,s.storyActive?0:s.turns===2?route:1);return s;}
-test('16 total, 15 public, balanced category filters and persisted hidden discovery',()=>{
+test('all sixteen characters are directly available with the usual category and trait filters',()=>{
  a.equal(E.characters.length,16);a.equal(new Set(E.characters.map(c=>c.id)).size,16);
  a.deepEqual(['优势人生','逆境人生','普通与特殊人生'].map(category=>E.filterCharacters({category}).length),[8,6,2]);
- const m=storage();a.equal(H.available(E.characters,H.unlocked(m)).length,15);
- a.ok(!H.available(E.characters,false).some(c=>c.id===H.id));
- a.throws(()=>H.unlock(m,R.create(),R.valid));a.equal(H.unlocked(m),false);
- const completed=R.replay([2,1,0,3]);H.unlock(m,completed,R.valid);a.equal(H.unlocked(m),true);
- a.equal(H.available(E.characters,H.unlocked(m)).length,16);
- a.equal(H.available(E.characters,false,'robin05').length,16,'imported Robin can resume without a discovery key');
- a.equal(H.unlocked({getItem:()=>{throw Error('blocked');}}),false);
- a.throws(()=>H.unlock({setItem:()=>{throw Error('full');}},completed,R.valid));
+ a.equal(E.filterCharacters({category:'普通与特殊人生',country:'中国',gender:'男',decade:'1980',trait:'吉他'})[0].id,'robin05');
  a.equal(E.filterCharacters({category:'普通与特殊人生',country:'中国',gender:'女',decade:'1980',trait:'声音创作'})[0].id,'zhixia01');
 });
 test('new lives finish 12 major and four daily decisions; three dedicated major scenes, real route differences',()=>{
@@ -68,16 +61,26 @@ function browser(search='',m=storage()){
  const click=dataset=>node('app').listeners.click({target:{closest:()=>({dataset})}});
  return{ctx,node,click,storage:m};
 }
-test('browser script order, locked navigation, three random pools and Robin start/exit/continue',()=>{
- const b=browser('?character=robin05');a.match(b.node('app').innerHTML,/15 位已解锁/);a.doesNotMatch(b.node('app').innerHTML,/data-character="robin05"/);
- a.equal(vm.runInContext('availableCast().length',b.ctx),15);
- for(const action of ['random-all','random-category','random']){vm.runInContext("categoryFilter='普通与特殊人生';Math.random=()=>0.999999;",b.ctx);b.click({action});a.notEqual(vm.runInContext('selected',b.ctx),'robin05');b.click({action:'browse'});}
- H.unlock(b.storage,R.replay([0,1,2,3]),R.valid);
- const open=browser('?character=robin05',b.storage);a.match(open.node('app').innerHTML,/如果，Robin从这里重新选择/);
+test('a first visit can choose Robin by card, filter, all three random buttons and direct link',()=>{
+ const b=browser(),html=()=>b.node('app').innerHTML;
+ a.equal((html().match(/data-character=/g)||[]).length,16);
+ a.doesNotMatch(html(),/解锁|隐藏人物|隐藏人生/);
+ b.click({character:'robin05'});a.match(html(),/data-action="start-character"/);
+ b.click({action:'browse'});
+ for(const [id,value] of [['categoryFilter','普通与特殊人生'],['countryFilter','中国'],['genderFilter','男'],['decadeFilter','1980']]){
+  b.node('app').listeners.change({target:{id,value}});
+ }
+ a.equal((html().match(/data-character=/g)||[]).length,1);a.match(html(),/data-character="robin05"/);
+ vm.runInContext("Math.random=()=>0.999999",b.ctx);
+ for(const action of ['random-all','random-category','random']){
+  b.click({action});a.equal(vm.runInContext('selected',b.ctx),'robin05');b.click({action:'browse'});
+ }
+ const open=browser('?character=robin05',b.storage);a.match(open.node('app').innerHTML,/琴房和排练厅/);
  a.match(open.node('app').innerHTML,/portrait-robin-cover.webp/);
  a.match(open.node('app').innerHTML,/画室窗边，手持速写本的半身像/);
- open.click({action:'start-character'});a.equal(vm.runInContext('state.characterId',open.ctx),'robin05');a.match(open.node('app').innerHTML,/18岁档案照 · 本人提供/);
- open.click({choice:'0'});a.equal(vm.runInContext('state.phase',open.ctx),'result');open.node('exitBtn').onclick();a.match(open.node('app').innerHTML,/16 位已解锁/);
+ a.match(open.node('app').innerHTML,/portrait-robin-age18.jpg/);a.match(open.node('app').innerHTML,/href="robin.html"/);
+ open.click({action:'start-character'});a.equal(vm.runInContext('state.characterId',open.ctx),'robin05');a.match(open.node('app').innerHTML,/青年时期的角色封面/);
+ open.click({choice:'0'});a.equal(vm.runInContext('state.phase',open.ctx),'result');open.node('exitBtn').onclick();a.match(open.node('app').innerHTML,/16 位人物/);
  open.click({action:'begin'});a.equal(vm.runInContext('state.turns',open.ctx),1);
  const resumed=browser('',b.storage);a.equal(vm.runInContext('state.characterId',resumed.ctx),'robin05');a.equal(vm.runInContext('state.turns',resumed.ctx),1);
 });
@@ -85,18 +88,18 @@ test('new portrait is optimized JPEG, Robin uses his supplied age-18 portrait',(
  const c=E.characters.find(c=>c.id==='zhixia01'),buf=fs.readFileSync(__dirname+'/../life/assets/'+c.image);a.equal(buf.readUInt16BE(0),0xffd8);a.ok(buf.length<120000);
  const photo=E.characters.find(c=>c.id==='robin05').image;
  a.equal(photo,'portrait-robin-age18.jpg');a.equal(fs.readFileSync(__dirname+'/../life/assets/'+photo).readUInt16BE(0),0xffd8);
- const html=fs.readFileSync(__dirname+'/../life/robin.html','utf8');a.ok(html.indexOf('hidden-character.js')<html.indexOf('src="robin-origins.js'));
+ const html=fs.readFileSync(__dirname+'/../life/robin.html','utf8');a.match(html,/src="robin-origins\.js/);
 });
-test('completed existing Robin short saves unlock through UI; storage failure never redirects',()=>{
+test('completed legacy short saves return to the ordinary character page after saving',()=>{
  for(const blocked of [false,true]){
   const m=storage(),complete=R.replay([0,1,2,3]);m.setItem('life_robin_rehearsal_v1',JSON.stringify({current:complete,slots:[{name:'已有路线',state:complete}]}));
   const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',listeners:{},addEventListener(k,f){this.listeners[k]=f;}});return nodes.get(id);};
   const context=vm.createContext({document:{getElementById:node},localStorage:m,location:{href:''}});
-  for(const file of ['hidden-character.js','robin.js'])vm.runInContext(fs.readFileSync(__dirname+'/../life/'+file,'utf8'),context);
-  a.match(node('robinApp').innerHTML,/data-unlock/);
+  vm.runInContext(fs.readFileSync(__dirname+'/../life/robin.js','utf8'),context);
+  a.match(node('robinApp').innerHTML,/data-main/);
   if(blocked)m.setItem=()=>{throw Error('quota');};
-  node('robinApp').listeners.click({target:{closest:()=>({dataset:{},hasAttribute:n=>n==='data-unlock'})}});
-  a.equal(context.location.href,blocked?'':'./?character=robin05');a.equal(H.unlocked(m),!blocked);
+  node('robinApp').listeners.click({target:{closest:()=>({dataset:{},hasAttribute:n=>n==='data-main'})}});
+  a.equal(context.location.href,blocked?'':'./?character=robin05');
   a.equal(JSON.parse(m.getItem('life_robin_rehearsal_v1')).slots[0].name,'已有路线');
   if(blocked)a.match(node('robinApp').innerHTML,/保存失败/);
  }
@@ -131,4 +134,11 @@ test('static scenes use originals across reloads without changing saved progress
  restored.click({action:'begin'});
  a.match(restored.node('app').innerHTML,/src="assets\/scene-studio\.jpg"/);
  a.equal(vm.runInContext('state.turns',restored.ctx),turn);
+});
+
+test('older Robin relationship records can still be imported and continued',()=>{
+ const old=E.createCharacter('robin05',45);
+ old.storyPeople[0]={name:'家人（平行设定）',role:'虚构家庭关系；希望Robin生活稳定，也愿意商量学习与独立空间',closeness:65};
+ const m=S.create(storage(),E.validateCharacter);m.start(old);
+ const v=S.create(storage(),E.validateCharacter);advance(v.import(m.export()));
 });

@@ -19,7 +19,12 @@ function validate(s){if(s?.storyVersion===undefined)return !['storyCursor','stor
  if(s.storyRevision===3&&!D.cultureIds.includes(s.characterId))return false;
  const schedule=scheduleOf(s),count=schedule.length;
  if(!enabled(s)||!D.ids.includes(s.characterId)||!Number.isInteger(s.storyCursor)||s.storyCursor<0||s.storyCursor>count||!Array.isArray(s.dailyHistory)||!Array.isArray(s.storyPeople)||s.storyPeople.length!==1)return false;
- const p=s.storyPeople[0],expected=D.people[s.characterId];if(p.name!==expected.name||(p.role!==expected.role&&!(s.characterId==='noah73'&&p.role==='朋友；希望自己的歌词被认真听见'))||!Number.isFinite(p.closeness)||p.closeness<0||p.closeness>100)return false;
+ const p=s.storyPeople[0],expected=D.people[s.characterId];
+ if(!p||!Number.isFinite(p.closeness)||p.closeness<0||p.closeness>100)return false;
+ const currentContact=p.name===expected.name&&p.role===expected.role;
+ const earlierNoahContact=s.characterId==='noah73'&&p.name===expected.name&&p.role==='朋友；希望自己的歌词被认真听见';
+ const earlierRobinContact=s.characterId==='robin05'&&p.name==='家人（平行设定）'&&p.role==='虚构家庭关系；希望Robin生活稳定，也愿意商量学习与独立空间';
+ if(!currentContact&&!earlierNoahContact&&!earlierRobinContact)return false;
  const active=s.storyActive!==null;if(active&&(s.storyActive!==s.characterId+'_daily_'+s.storyCursor||scheduleOf(s)[s.storyCursor]!==s.turns||!['scene','result'].includes(s.phase)))return false;
  if(s.dailyHistory.length!==s.storyCursor+(active&&s.phase==='result'?1:0))return false;
  if(!s.dailyHistory.every((h,i)=>{const cursor=s.dailyHistory.length-1-i;return h.id===s.characterId+'_daily_'+cursor&&h.beforeTurn===schedule[cursor]&&['date','title','decision','result','role'].every(k=>typeof h[k]==='string')&&Number.isFinite(h.age)&&Number.isFinite(h.savings)&&Number.isInteger(h.year)&&Number.isInteger(h.month)&&h.year*100+h.month<=s.year*100+s.month;}))return false;

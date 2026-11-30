@@ -52,10 +52,10 @@ test('scene pictures follow the setting, including authored turning points and o
 
 test('the 15 picture albums match their character and age, with three distinct imagined paths at 35', () => {
   const albums = vm.runInNewContext(fs.readFileSync(dir + 'stage-albums.js', 'utf8') + ';stageAlbums');
-  const publicCast = engine.characters.filter(c => !c.hidden);
-  assert.deepEqual(Object.keys(albums).sort(), publicCast.map(c => c.id).sort());
+  const illustratedCast = engine.characters.filter(c => !c.photoCredit);
+  assert.deepEqual(Object.keys(albums).sort(), illustratedCast.map(c => c.id).sort());
   const imageHashes = new Set();
-  for (const character of publicCast) {
+  for (const character of illustratedCast) {
     const pictures = albums[character.id];
     assert.deepEqual(Array.from(pictures, p => p.age), [25, 35, 35, 35, 50, 65]);
     assert.equal(new Set(pictures.map(p => p.label)).size, 6);

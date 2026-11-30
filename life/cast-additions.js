@@ -15,14 +15,15 @@ const additions=[{
  history:context.history.split('。')[0]+'。知夏的社区、岗位和征稿均为虚构；这一宏观变化不等于她能直接获得某个职位。',
  paths:[['学习录音剪辑，兼职维持生活','study','声音制作学徒'],['接受助教工作，周末采集声音','craft','助教与业余记录者'],['与叶舟试做小型声音刊物','venture','声音刊物策划人'],['留在本地工作，先帮助父母安排日常','family','本地机构助理']]
 },{
- ...common,id:'robin05',name:'Robin',gender:'男',city:'上海',birth:1987,start:2005,image:'portrait-robin-age18.jpg',coverImage:'portrait-robin-cover.webp',hidden:true,title:'如果，Robin从这里重新选择',tags:['隐藏人物','平行人生','音乐与探索'],
+ ...common,id:'robin05',name:'Robin',gender:'男',city:'上海',birth:1987,start:2005,image:'portrait-robin-age18.jpg',coverImage:'portrait-robin-cover.webp',coverAlt:'画室窗边，手持速写本的半身像',photoCredit:'本人提供',coverCredit:'据本人照片由 AI 修整',sideStory:{href:'robin.html',title:'从跑道到远方',description:'从上海的小学操场走到 2012 年。短篇中的真实节点据 Robin 自述，另选的路线为虚构。'},
+ title:'在琴房和排练厅之间的上海青年',tags:['吉他','舞台表演','网页制作'],
  wealth:55,intellect:78,status:45,network:42,looks:80,art:82,sport:82,social:65,health:88,cash:12000,salary:18000,living:1200,support:500,
- personality:'好奇、喜欢亲自体验，重视自主空间，也会在多种兴趣之间犹豫（平行人生设定）',role:'寻找方向的上海青年',goal:'探索音乐、表达和实用创作，选择愿意长期过的生活',
- family:'这是以Robin的公开兴趣为灵感的平行人生。模拟中的家庭提供有限生活支持，希望你先安排收入和学习；家庭对话、关系、预算、能力值和青春经历全部是游戏虚构，不代表本人事实。',
- mentor:'顾言',mentorRole:'虚构的录音室老师；希望学生先完成一个小作品，允许兴趣不成为职业',friend:'陆川',friendRole:'虚构的同龄朋友；想尝试舞台，也需要兼顾工作，不愿把所有见面都变成项目',lover:'苏遥（虚构角色）',
- opening:'假设回到2005年末的上海，18岁的Robin还可以重新安排学习与工作。顾言愿意教你做一段录音，陆川邀你旁听排练，你也想学着制作简单网页。此时没有实时AI替你写程序，更没有人知道未来你会过怎样的日子。',
+ personality:'好奇、喜欢亲自体验，重视自主空间，也会在多种兴趣之间犹豫',role:'寻找方向的上海青年',goal:'探索音乐、表达和实用创作，选择愿意长期过的生活',
+ family:'家里愿意分担一些生活费。晚饭时，家人问起年后的打算，你一口气说了三件想做的事。大家听完，问你打算先试哪一件。',
+ mentor:'顾言',mentorRole:'录音室老师，习惯让学生先录下一整首歌，再听听自己最想改哪一句',friend:'陆川',friendRole:'喜欢演戏的朋友，白天要上班，排练得凑两个人都有空的晚上',lover:'苏遥',
+ opening:'2005 年冬天的上海，顾言让你带吉他去录音室。陆川从口袋里摸出一张排练单，在背面给你画了剧场的走法。回到家，电脑上还开着你刚学做的第一张网页。这个冬天，你想把时间花在哪儿？',
  opportunity:'一项需要提交作品样本的制作助理招募',special:'顾言可以借出一个空闲下午的录音设备，陆川想与你排一个短片段；两件事都要练习，不能靠热情同时答应。',
- history:'中国已于2001年加入世界贸易组织。2005年的Robin只能看到当时的工作与学习环境；上海与澳洲的生活兴趣用于虚构推演，迁居不会自动获批，也不预示本人经历。',
+ history:'2005 年，距离中国加入世界贸易组织已有四年。对刚满十八岁的你来说，眼前的问题很具体：一边找工作，一边学录音或做网页，这个月的生活费够用吗？',
  paths:[['学吉他与录音，同时保留基础工作','study','录音学习者'],['参加业余排练，练习表达与合作','spotlight','业余舞台新人'],['学做简单网页，从小需求开始','venture','网页制作学徒'],['先稳定作息与收入，保留探索时间','craft','工作中的兴趣探索者']]
 }];
 for(const c of additions)if(!cast.some(x=>x.id===c.id))cast.push(c);
