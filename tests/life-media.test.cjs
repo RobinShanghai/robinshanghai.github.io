@@ -69,21 +69,19 @@ test('the 15 picture albums match their character and age, with three distinct i
   assert.equal(imageHashes.size, 90);
 });
 
-test('all sixteen playable openings render a pausable motion layer',()=>{
+test('all sixteen playable openings render original static photographs',()=>{
   for(const c of engine.characters){
     const scene=engine.getScene(engine.createCharacter(c.id,715));
     const key=art.eventArt(scene,c.id)[0];
-    const html=art.sceneHeading(scene.title,key,true);
-    const still = art.scenePhoto(key);
+    const html=art.sceneHeading(scene.title,key);
+    const still=art.scenePhoto(key);
     assert.ok(html.includes('src="' + still + '"'), c.name);
-    const playing = art.sceneHeading(scene.title, key);
-    assert.ok(playing.includes('src="' + still.replace('.jpg', '.gif') + '"'), c.name);
-    assert.ok(fs.existsSync(dir + still.replace('.jpg', '.gif')), c.name);
-    assert.match(html,/播放动图/,c.name);
+    assert.ok(fs.existsSync(dir + still), c.name);
+    assert.doesNotMatch(html,/\.gif|动图|data-animation/);
   }
 });
 
-test('choices carry decorative action-specific animated strokes',()=>{
+test('choices carry decorative action-specific static strokes',()=>{
   const icon=(label)=>art.choiceMark({},'chen01',0,null,label);
   assert.match(icon('寄回一封信'),/icon-reply/);
   assert.match(icon('与朋友合作'),/icon-partner/);
@@ -91,20 +89,9 @@ test('choices carry decorative action-specific animated strokes',()=>{
   assert.match(icon('留下钥匙'),/aria-hidden="true".*action-detail/);
 });
 
-test('each original photograph has a playable GIF companion', () => {
-  function inspect(folder) {
-    for (const entry of fs.readdirSync(folder, {withFileTypes: true})) {
-      const path = folder + '/' + entry.name;
-      if (entry.isDirectory()) inspect(path);
-      else if (/\.(jpg|webp)$/i.test(entry.name)) {
-        const data = fs.readFileSync(path.replace(/\.(jpg|webp)$/i, '.gif'));
-        assert.equal(data.toString('ascii', 0, 6), 'GIF89a', path);
-        assert.ok(data.includes(Buffer.from('NETSCAPE2.0')), path);
-        assert.equal(data[data.length - 1], 0x3b, path);
-      }
-    }
-  }
-  inspect(dir + 'assets');
+test('original static image helper ignores motion preferences and old GIF arguments',()=>{
+  assert.equal(vm.runInContext('LifeMotion.attributes("assets/a.jpg","assets/a.gif",true)',art),'src="assets/a.jpg"');
+  assert.equal(vm.runInContext('LifeMotion.playing()',art),false);
 });
 
 test('opening thoughts and lightweight illustrated choices reach all sixteen playable openings', () => {
@@ -119,9 +106,10 @@ test('opening thoughts and lightweight illustrated choices reach all sixteen pla
     }
     const keys = art.eventArt(scene, character.id);
     assert.ok(keys.slice(1).includes(keys[0]), character.id);
-    const mini = 'assets/choices/' + keys[0] + '.gif';
+    const mini = art.scenePhoto(keys[0]);
     assert.ok(art.choiceMedia({}, keys[0]).includes(mini), character.id);
-    assert.ok(fs.statSync(dir + mini).size < 102400);
+    assert.ok(fs.existsSync(dir + mini));
+    assert.doesNotMatch(art.choiceMedia({}, keys[0]), /\.gif|data-animation/);
   }
   assert.equal(thoughts.size, 64);
 });
