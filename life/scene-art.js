@@ -156,14 +156,13 @@ function choiceMedia(choice, override) {
   return `<span class="choice-media" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
       stroke-linecap="round" stroke-linejoin="round"><path d="${sceneSymbols[key]}"/></svg>
-    <img ${LifeMotion.attributes(scenePhoto(key), `assets/choices/${key}.gif`)} alt="" loading="lazy" decoding="async">
+    <img ${LifeMotion.attributes(scenePhoto(key))} alt="" loading="lazy" decoding="async">
   </span>`;
 }
 
-function sceneHeading(title, key, paused=false) {
+function sceneHeading(title, key) {
   if (!Object.hasOwn(sceneSymbols, key)) return `<h1>${esc(title)}</h1>`;
-  const control = `<button type="button" class="motion-toggle" data-action="scene-motion" ${LifeMotion.reduced() ? 'disabled' : ''}>${paused?'播放动图':'暂停动图'}</button>`;
-  return `<header class="scene-heading motion-scene" data-paused="${paused}"><img ${LifeMotion.attributes(scenePhoto(key), undefined, !paused && LifeMotion.playing())} alt="${photoDescriptions[key]}" decoding="async"><h1>${esc(title)}</h1>${control}</header>`;
+  return `<header class="scene-heading"><img src="${scenePhoto(key)}" alt="${photoDescriptions[key]}" decoding="async"><h1>${esc(title)}</h1></header>`;
 }
 
 // These marks describe the action. Two choices in the same studio can mean
@@ -211,5 +210,5 @@ function choiceMark(scene, characterId, index, media, label='') {
   const sceneActions={camera:'craft',studio:'perform',theatre:'perform',school:'study',electronics:'craft',design:'craft',office:'work',pool:'train',track:'train',home:'home',street:'explore',cafe:'partner'};
   const kind=(scene.id==='character_0' && openingActions[characterId]?.[index])
     ||actionWords.find(([,pattern])=>pattern.test(label))?.[0]||sceneActions[media]||'next';
-  return `<span class="action-icon icon-${kind}" data-animated="${LifeMotion.playing()}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${actionSymbols[kind]||extraSymbols[kind]}"/><path class="action-detail" pathLength="1" d="${actionDetails[kind]}"/></svg><img alt="" loading="lazy" data-icon-gif="assets/actions/${kind}.gif" ${LifeMotion.playing()?`src="assets/actions/${kind}.gif"`:""}></span>`;
+  return `<span class="action-icon icon-${kind}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${actionSymbols[kind]||extraSymbols[kind]}"/><path class="action-detail" pathLength="1" d="${actionDetails[kind]}"/></svg></span>`;
 }
