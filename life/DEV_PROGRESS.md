@@ -18,3 +18,7 @@
 ### 第一批 · 18 张成长动画
 
 核查记录提交 `14c763d`。替换 `life/assets/stages/portraits/{aki91,ana94,camille08}/*.gif`，三个角色各 6 张。按每张原图的脸和眼睑位置制作轻微抬头、眨眼，背景固定。逐帧核验 18/18；每张 12 帧，循环，总计 4,358,353 字节。保留静态原图。剩余 72 张。提交标题：Animate the first 18 stage portraits with localized eyelid and head motion。
+
+### 第二批 · 36 张成长动画
+
+第一批已提交 `7b38407`。替换 `life/assets/stages/portraits/{chen01,ethan73,jieun97,lin01,lukas89,maya94}/*.gif`，每人 6 张。多人镜头逐张核对主角定位。36/36 解码通过，逐帧均有局部差异。累计 54/90，剩余 36 张。提交标题：Animate six more character albums using their original stage portraits。
