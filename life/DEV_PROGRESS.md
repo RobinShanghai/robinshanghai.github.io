@@ -22,3 +22,7 @@
 ### 第二批 · 36 张成长动画
 
 第一批已提交 `7b38407`。替换 `life/assets/stages/portraits/{chen01,ethan73,jieun97,lin01,lukas89,maya94}/*.gif`，每人 6 张。多人镜头逐张核对主角定位。36/36 解码通过，逐帧均有局部差异。累计 54/90，剩余 36 张。提交标题：Animate six more character albums using their original stage portraits。
+
+### 第三批 · 余下 36 张成长动画
+
+第二批已提交 `20cb28c`。替换 `life/assets/stages/portraits/{noah73,ruth73,sam73,seo97,yusuke91,zhixia01}/*.gif`。累计 90/90 张均为 12 帧；相册、青年和中晚年对应页面直接复用原路径。90 张合计 20,305,230 字节。Robin 原本另用本人 18 岁档案照与所选画室 A 版；两种图片均已有局部头脸运动。提交标题：Finish localized motion for the remaining 36 stage photographs。
