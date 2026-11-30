@@ -12,8 +12,7 @@ function cardPortrait(c) {
   const file = c.coverImage || c.image;
   if (!file) return portrait(c,c.name);
   const still = 'assets/' + esc(file);
-  const small = still.replace(/\.(jpg|webp)$/, '-card.gif');
-  return `<img ${LifeMotion.attributes(still, small)} loading="lazy" decoding="async" alt="${esc(c.name)} · 人物封面">`;
+  return `<img ${LifeMotion.attributes(still)} loading="lazy" decoding="async" alt="${esc(c.name)} · 人物封面">`;
 }
 const selectFilter=(id,label,values,value)=>`<label>${label}<select id="${id}" aria-label="${label}">${values.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
 $('app').addEventListener('error',e=>{if(e.target.matches?.('.choice-media img, .scene-heading img'))e.target.hidden=true;},true);
@@ -107,9 +106,9 @@ function story(){
    return media && (preferredMedia ? media === preferredMedia : media !== art?.[0])
      && (!choice.require || choice.require(state));
  });
- return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],!LifeMotion.playing())}
+ return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0])}
  <p class="narrative">${esc(scene.text)}</p><div class="choice-heading">你会怎么做？</div>
- <div class="choices" data-paused="${!LifeMotion.playing()}">${scene.choices.map((c,i)=>{
+ <div class="choices">${scene.choices.map((c,i)=>{
    if(c.require&&!c.require(state))return '';
    const mark=i===illustrationIndex ? choiceMedia(c,art?.[i+1]) : choiceMark(scene,state.characterId,i,art?.[i+1]||c.media,c.label);
    return `<button class="choice" data-choice="${i}">${mark}<span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
@@ -150,7 +149,7 @@ function biography(){
 function laterPage(){
  const sc=LifeLater.scene(state);
  if(!sc)return biography();
- return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices" data-paused="${!LifeMotion.playing()}">${sc.options.map((o,i)=>`<button class="choice" data-later="${esc(o.id)}">${choiceMark(sc,state.characterId,i,null,o.label)}<span class="choice-text">${esc(o.label)}</span></button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
+ return `<span class="scene-label">${sc.year}年 · ${sc.age}岁 · 虚构推演</span><h1>${esc(sc.title)}</h1><p class="narrative">${esc(sc.text)}</p><div class="choices">${sc.options.map((o,i)=>`<button class="choice" data-later="${esc(o.id)}">${choiceMark(sc,state.characterId,i,null,o.label)}<span class="choice-text">${esc(o.label)}</span></button>`).join('')}</div><button class="quiet" data-action="saves">存档与读取</button>`;
 }
 function ending(){
  if(state.later)return laterPage();
@@ -176,14 +175,6 @@ function render() {
 }
 $('app').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b||b.disabled)return;
- if(b.dataset.action==='scene-motion'){
-   const motionPaused=LifeMotion.playing();
-   LifeMotion.setPaused(motionPaused);
-   b.closest('.scene-heading').dataset.paused=String(motionPaused);
-   b.closest('.story')?.querySelector?.('.choices')?.setAttribute('data-paused',String(motionPaused));
-   b.textContent=motionPaused?'播放动图':'暂停动图';
-   return;
- }
  if(b.dataset.action==='later-start'&&LifeLater.eligible(state)&&!state.later){
    state.later=[];
    state.flags.friendVisits='1';
