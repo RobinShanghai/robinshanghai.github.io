@@ -4,7 +4,8 @@ const LifeMotion = (() => {
   const preference = globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)');
   let paused = false;
   try { paused = window.localStorage?.getItem(settingsKey) === 'paused'; } catch {}
-  const playing = () => !paused && !preference?.matches;
+  const reduced = () => Boolean(preference?.matches);
+  const playing = () => !paused && !reduced();
   const gif = file => file.replace(/\.(?:jpg|webp)(?:\?.*)?$/, '.gif');
   function attributes(still, animated = gif(still), animate = playing()) {
     return `data-still="${still}" data-animation="${animated}" src="${animate ? animated : still}"`;
@@ -49,5 +50,5 @@ const LifeMotion = (() => {
     event.stopImmediatePropagation();
   }, true);
   refresh();
-  return { attributes, playing, setPaused };
+  return { attributes, playing, reduced, setPaused };
 })();

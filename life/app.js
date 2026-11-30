@@ -100,11 +100,19 @@ function story(){
    return `<span class="scene-label">${esc(record.date)}</span><h1>${esc(record.title)}</h1><blockquote class="result-quote">${esc(record.decision)}</blockquote><p class="narrative">${esc(state.lastResult)}</p><button class="primary" data-action="next">${state.turns>=LIMIT?'回望这一章':'翻到下一页'}</button>`;
  }
  const scene=E.getScene(state),art=eventArt(scene,state.characterId);
+ // Use just one photograph per decision. The remaining choices keep their small action icons.
+ const preferredMedia = scene.id === 'character_0' ? art?.[0] : undefined;
+ const illustrationIndex = scene.choices.findIndex((choice,i)=>{
+   const media = art?.[i+1] || choice.media;
+   return media && (preferredMedia ? media === preferredMedia : media !== art?.[0])
+     && (!choice.require || choice.require(state));
+ });
  return `<span class="scene-label">${scene.daily?'生活片刻':esc(scene.tag)}</span>${sceneHeading(scene.title,art?.[0],!LifeMotion.playing())}
  <p class="narrative">${esc(scene.text)}</p><div class="choice-heading">你会怎么做？</div>
  <div class="choices" data-paused="${!LifeMotion.playing()}">${scene.choices.map((c,i)=>{
    if(c.require&&!c.require(state))return '';
-   return `<button class="choice" data-choice="${i}">${choiceMark(scene,state.characterId,i,art?.[i+1]||c.media,c.label)}<span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
+   const mark=i===illustrationIndex ? choiceMedia(c,art?.[i+1]) : choiceMark(scene,state.characterId,i,art?.[i+1]||c.media,c.label);
+   return `<button class="choice" data-choice="${i}">${mark}<span class="choice-text">${esc(c.label)}${c.description?`<span class="choice-description">${esc(c.description)}</span>`:''}</span></button>`;
  }).join('')}</div><div class="scene-tools"><button class="quiet" data-action="saves">在这里存档 ／ 读取存档</button>${scene.source?`<a href="${esc(scene.source)}" target="_blank" rel="noopener noreferrer">时代资料</a>`:''}</div>`;
 }
 function laterAge(s){

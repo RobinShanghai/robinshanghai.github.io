@@ -156,13 +156,13 @@ function choiceMedia(choice, override) {
   return `<span class="choice-media" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
       stroke-linecap="round" stroke-linejoin="round"><path d="${sceneSymbols[key]}"/></svg>
-    <img ${LifeMotion.attributes(scenePhoto(key))} alt="" loading="lazy" decoding="async">
+    <img ${LifeMotion.attributes(scenePhoto(key), `assets/choices/${key}.gif`)} alt="" loading="lazy" decoding="async">
   </span>`;
 }
 
 function sceneHeading(title, key, paused=false) {
   if (!Object.hasOwn(sceneSymbols, key)) return `<h1>${esc(title)}</h1>`;
-  const control = `<button type="button" class="motion-toggle" data-action="scene-motion">${paused?'播放动图':'暂停动图'}</button>`;
+  const control = `<button type="button" class="motion-toggle" data-action="scene-motion" ${LifeMotion.reduced() ? 'disabled' : ''}>${paused?'播放动图':'暂停动图'}</button>`;
   return `<header class="scene-heading motion-scene" data-paused="${paused}"><img ${LifeMotion.attributes(scenePhoto(key), undefined, !paused && LifeMotion.playing())} alt="${photoDescriptions[key]}" decoding="async"><h1>${esc(title)}</h1>${control}</header>`;
 }
 

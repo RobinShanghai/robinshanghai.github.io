@@ -106,3 +106,22 @@ test('each original photograph has a playable GIF companion', () => {
   }
   inspect(dir + 'assets');
 });
+
+test('opening thoughts and lightweight illustrated choices reach all sixteen playable openings', () => {
+  const thoughts = new Set();
+  for (const character of engine.characters) {
+    const state = engine.createCharacter(character.id, 715);
+    state.narrativeVersion = 1;
+    const scene = engine.getScene(state);
+    for (const choice of scene.choices) {
+      assert.ok(choice.description, character.id);
+      thoughts.add(choice.description);
+    }
+    const keys = art.eventArt(scene, character.id);
+    assert.ok(keys.slice(1).includes(keys[0]), character.id);
+    const mini = 'assets/choices/' + keys[0] + '.gif';
+    assert.ok(art.choiceMedia({}, keys[0]).includes(mini), character.id);
+    assert.ok(fs.statSync(dir + mini).size < 102400);
+  }
+  assert.equal(thoughts.size, 64);
+});

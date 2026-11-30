@@ -30,3 +30,9 @@
 ### 第四批 · 场景与群像
 
 成长图收尾提交 `da06670`。逐帧检查 13 张场景：泳道分道线与水面、录音室卷盘保留。其余 11 张 `life/assets/scene-{cafe,camera,design,electronics,home,office,school,street,theatre,track,track-sampa}.gif` 改为局部运动，包括碗上蒸汽、窗帘、风扇叶影、表针、书页、布料和舞台灯光。选角和网站入口共用的 `life/assets/life-ensemble-v2{,-small}.gif` 替换整幅推拉，8 人错时眨眼，桌面 439,605 字节、移动版 217,792 字节。旧 v1 海报仅归档。提交标题：Animate scene details and give the ensemble individual blinks。
+
+### 第五批 · 选项插图和人物心声，V3.4
+
+场景与群像提交 `34b4ca9`。16 人开局的 64 个决定各有一句角色内心话，保留原行动、条件和结果。机会场景原有 32 条改写和中晚年人物专属台词继续使用。修改 `life/opportunities.js`。之前 `choiceMedia` 有映射和模板，但实际选项只调用 `choiceMark`。现在 `life/app.js` 和 `life/scene-art.js` 每组最多展示一张动态照片，其余使用原动作图标；12 张选项配图为 `life/assets/choices/*.gif`，每张小于 100 KiB。修复系统减少动态时新渲染的场景按钮状态。新增实际开局文案和缩图覆盖测试；游戏回归 97/97 通过。
+
+Robin 的成长相册沿用此前「全部人物除了 Robin 外」的范围；本人选定的 A 版与 18 岁档案仍单独接入。待核对本次 Pages 部署和公开端验收。提交标题：Bring illustrated choices and 64 individual thoughts into the playable game。
