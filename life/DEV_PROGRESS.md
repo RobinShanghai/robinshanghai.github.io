@@ -26,3 +26,7 @@
 ### 第三批 · 余下 36 张成长动画
 
 第二批已提交 `20cb28c`。替换 `life/assets/stages/portraits/{noah73,ruth73,sam73,seo97,yusuke91,zhixia01}/*.gif`。累计 90/90 张均为 12 帧；相册、青年和中晚年对应页面直接复用原路径。90 张合计 20,305,230 字节。Robin 原本另用本人 18 岁档案照与所选画室 A 版；两种图片均已有局部头脸运动。提交标题：Finish localized motion for the remaining 36 stage photographs。
+
+### 第四批 · 场景与群像
+
+成长图收尾提交 `da06670`。逐帧检查 13 张场景：泳道分道线与水面、录音室卷盘保留。其余 11 张 `life/assets/scene-{cafe,camera,design,electronics,home,office,school,street,theatre,track,track-sampa}.gif` 改为局部运动，包括碗上蒸汽、窗帘、风扇叶影、表针、书页、布料和舞台灯光。选角和网站入口共用的 `life/assets/life-ensemble-v2{,-small}.gif` 替换整幅推拉，8 人错时眨眼，桌面 439,605 字节、移动版 217,792 字节。旧 v1 海报仅归档。提交标题：Animate scene details and give the ensemble individual blinks。
