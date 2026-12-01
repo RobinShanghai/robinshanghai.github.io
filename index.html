@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f5ef">
   <meta name="description" content="Robin 的人生实验室。读骑行、音乐、戏剧与学习日志，试玩《人生的变量》，看看日常里的小创作。">
   <title>Robin 的人生实验室 · My Life Lab</title>
-  <link rel="stylesheet" href="home.css?v=20261201">
+  <link rel="stylesheet" href="home.css?v=20261201b">
   <script src="script.js" defer></script>
 </head>
 <body id="top">
@@ -23,7 +23,7 @@
           <p class="byline">你好，我是 Robin。</p>
           <h1 id="hero-title">把人生，<br><em>慢慢写成作品。</em></h1>
           <p class="hero-deck">沿河骑一段路，练一首吉他曲，或是把脑子里的想法做成游戏。这里收着我的生活手记和小作品。</p>
-          <div class="hero-links"><a class="button" href="#journal">阅读日志</a><a class="ink-link" href="#projects">浏览作品</a></div>
+          <div class="hero-links"><a class="button" href="#journal">阅读日志</a><a class="ink-link" href="./life/">试玩《人生的变量》</a></div>
         </div>
         <figure class="hero-art">
           <img src="assets/riverside-ride.webp" srcset="assets/riverside-ride-small.webp 700w, assets/riverside-ride.webp 1280w" sizes="(max-width: 760px) 94vw, (max-width: 1320px) 53vw, 680px" width="1280" height="853" fetchpriority="high" alt="梧桐树下，一位骑行者沿着上海河岸经过石桥的版画风插画">
@@ -39,65 +39,9 @@
             <button type="button" class="filter-chip" data-filter="learning" aria-pressed="false">学习</button>
           </div>
         </div>
-        <div class="journal-tools"><details class="topics"><summary>按兴趣筛选</summary>
-          <div class="experience-grid" role="group" aria-label="按体验浏览日志">
-          <button class="experience-card" data-filter="cycling" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="121" cy="20" r="10"></circle><path class="art-faint" d="M7 63 38 29 69 55 91 37 150 72M8 79h144"></path>
-              <circle cx="44" cy="62" r="18"></circle><circle cx="116" cy="62" r="18"></circle><path d="m44 62 22-34 20 34H44l15-25h43l14 25M86 62l16-25-5-15h15M58 28h16"></path>
-            </svg>
-            <span class="experience-title">骑行与自由</span>
-          </button>
-          <button class="experience-card" data-filter="guitar" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="42" cy="27" r="18"></circle><path class="art-faint" d="M16 79h128M121 16v44M112 18h18"></path>
-              <g transform="rotate(25 80 47)"><path d="M75 31V8h10v23c13 2 15 13 8 21 17 14 8 30-13 30S50 66 67 52c-7-8-5-19 8-21Z"></path><circle cx="80" cy="54" r="7"></circle><path d="M72 70h16M80 12v59M70 14h5m10 0h5M70 22h5m10 0h5"></path></g>
-              <path d="M119 37v17c-8-3-12 6-5 7 4 1 5-2 5-7m0-17 12-3v17c-8-3-12 6-5 7 4 1 5-2 5-7"></path>
-            </svg>
-            <span class="experience-title">吉他练习</span>
-          </button>
-          <button class="experience-card" data-filter="music" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="109" cy="28" r="20"></circle><path class="art-faint" d="M22 78h116M32 30h19m-26 9h23"></path><path d="M65 60V25l45-10v35M65 36l45-10"></path><ellipse cx="56" cy="64" rx="9" ry="6"></ellipse><ellipse cx="101" cy="54" rx="9" ry="6"></ellipse>
-            </svg>
-            <span class="experience-title">音乐聆听</span>
-          </button>
-          <button class="experience-card" data-filter="theatre" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="112" cy="24" r="16"></circle><path class="art-faint" d="M22 79h116"></path><path d="M34 17h92v54H34ZM34 17c0 24 9 35 25 39l-25 15m92-54c0 24-9 35-25 39l25 15M80 17v10M62 35h36v17c0 14-18 20-18 20s-18-6-18-20Z"></path><path d="M69 44h5m12 0h5M71 55q9 11 18 0"></path>
-            </svg>
-            <span class="experience-title">戏剧表演</span>
-          </button>
-          <button class="experience-card" data-filter="travel" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="119" cy="24" r="13"></circle><path class="art-faint" d="M9 68 40 26 68 60 93 39 150 76M13 80h135"></path>
-              <path d="M17 68 40 38l20 27M30 52l10 6 9-7M62 79c-2-15 37-17 30-32"></path><circle cx="119" cy="52" r="21"></circle><path d="m126 40-3 16-11 8 3-16Z"></path><path class="art-faint" d="M119 27v4m0 42v4M94 52h4m42 0h4"></path>
-            </svg>
-            <span class="experience-title">旅行与遇见</span>
-          </button>
-          <button class="experience-card" data-filter="sport" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="115" cy="22" r="15"></circle><path class="art-faint" d="M19 76h122M28 23h23m-29 9h25"></path><g transform="rotate(-20 80 47)"><rect x="44" y="26" width="13" height="42" rx="3"></rect><rect x="103" y="26" width="13" height="42" rx="3"></rect><path d="M57 42h46v10H57M44 36H34v22h10m72-22h10v22h-10"></path></g>
-            </svg>
-            <span class="experience-title">运动与身体</span>
-          </button>
-          <button class="experience-card" data-filter="reading" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="112" cy="24" r="17"></circle><path class="art-faint" d="M18 79h124"></path><path d="M80 31c-12-10-28-12-48-9v46c20-3 36-1 48 9 12-10 28-12 48-9V22c-20-3-36-1-48 9Zm0 0v46M43 35c10-1 19 1 26 5m-26 7c10-1 19 1 26 5m22-12c7-4 16-6 26-5m-26 17c7-4 16-6 26-5"></path>
-            </svg>
-            <span class="experience-title">阅读与思考</span>
-          </button>
-          <button class="experience-card" data-filter="reflection" type="button" aria-pressed="false" aria-controls="journalGrid">
-            <svg class="experience-art" viewBox="0 0 160 88" aria-hidden="true" focusable="false">
-              <circle class="art-fill" cx="112" cy="22" r="13"></circle><path class="art-faint" d="M7 58 34 27 58 53M101 55l25-24 27 28M9 72h29m88-5h25M18 80h126"></path>
-              <path d="M50 49c13-3 20-9 30-20 10 11 17 17 30 20H50Zm7 0v23m46-23v23M65 51v21m30-21v21M53 72h54M47 78h66M74 72V57h12v15M80 29v-7"></path>
-            </svg>
-            <span class="experience-title">宗教与文化探索</span>
-          </button>
-        </div>
-        </details><p id="journalStatus" role="status" aria-live="polite">全部日志 · 4 篇</p></div>
+        <div class="journal-tools"><p id="journalStatus" role="status" aria-live="polite">全部日志 · 4 篇</p></div>
         <div class="entries" id="journalGrid">
-          <article class="journal-card feature" data-category="life" data-topics="">
+          <article class="journal-card feature" data-category="life">
             <a href="journal/2026-11-28-three-horses.html">
               <img class="entry-art" src="assets/car-keys.webp" width="820" height="547" alt="木桌上的车钥匙与茶杯，随笔插画" loading="lazy">
               <div class="entry-copy">
@@ -106,7 +50,7 @@
               </div>
             </a>
           </article>
-          <article class="journal-card" data-category="life" data-topics="cycling guitar music theatre travel sport reading reflection">
+          <article class="journal-card" data-category="life">
             <a href="journal/2026-11-10-life-interests.html">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-10">2026.11.10</time><span>生活记录</span></p>
@@ -114,7 +58,7 @@
               </div>
             </a>
           </article>
-          <article class="journal-card" data-category="learning" data-topics="">
+          <article class="journal-card" data-category="learning">
             <a href="journal/2026-11-09-lm-studio.html">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-09">2026.11.09</time><span>学习笔记</span></p>
@@ -122,7 +66,7 @@
               </div>
             </a>
           </article>
-          <article class="journal-card" data-category="learning" data-topics="">
+          <article class="journal-card" data-category="learning">
             <a href="journal/2026-11-04-dongchi.html">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-04">2026.11.04</time><span>学习与创作</span></p>
@@ -152,7 +96,7 @@
       </section>
       <section class="about section" id="about" aria-labelledby="about-title">
         <div><h2 id="about-title">关于我 <i lang="en">About</i></h2></div>
-        <div class="about-copy"><p class="about-lead">我相信，人生不只有一条固定路线。</p><p>你好，我是 Robin。我喜欢探索不同的生活方式，也始终对新知识保持好奇。最近正在学习 AI 与编程、音乐和戏剧表演，也热爱旅行、运动和阅读。这里记录我的学习、生活体验和创作作品。</p><p>My Life Lab 是我从零开始制作的个人网站，也是一件持续更新的作品。</p></div>
+        <div class="about-copy"><p class="about-lead">我相信，人生不只有一条固定路线。</p><h3 class="now-title">最近在做什么</h3><p>最近在练 Ed Sheeran 的《Perfect》，想把自己的吉他弹唱录下来。上表演课时，老师建议我试试用上海口音念一段独白。</p><p>My Life Lab 是我从零开始制作的个人网站，也是一件持续更新的作品。</p></div>
       </section>
     </main>
     <footer><span>© <span id="year">2026</span> Robin · My Life Lab</span><a href="#top">回到页首 ↑</a></footer>

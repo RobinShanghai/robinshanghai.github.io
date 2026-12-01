@@ -26,7 +26,7 @@ themeButton.addEventListener('click', () => {
 });
 
 // 第二个功能：筛选公开日志的分类。
-const filterButtons = document.querySelectorAll('.filter-chip, .experience-card');
+const filterButtons = document.querySelectorAll('.filter-chip');
 const journalCards = document.querySelectorAll('.journal-card');
 const emptyMessage = document.querySelector('#emptyMessage');
 const journalStatus = document.querySelector('#journalStatus');
@@ -35,8 +35,7 @@ filterButtons.forEach((button) => {
     const filter = button.dataset.filter;
     let visible = 0;
     journalCards.forEach((card) => {
-      const topics = (card.dataset.topics || '').split(/\s+/);
-      const show = filter === 'all' || card.dataset.category === filter || topics.includes(filter);
+      const show = filter === 'all' || card.dataset.category === filter;
       card.hidden = !show;
       if (show) visible += 1;
     });
@@ -47,7 +46,7 @@ filterButtons.forEach((button) => {
     });
     if (emptyMessage) emptyMessage.hidden = visible !== 0;
     if (journalStatus) {
-      const label = button.querySelector('.experience-title')?.textContent || button.textContent.trim();
+      const label = button.textContent.trim();
       journalStatus.textContent = `${filter === 'all' ? '全部日志' : label} · ${visible} 篇`;
     }
   });

@@ -52,7 +52,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 h1 { margin: 1.35rem 0; font-size: clamp(2.25rem, 4.6vw, 4.1rem); line-height: 1.28; letter-spacing: -.055em; }
 h1 em { font-style: normal; color: var(--green); }
 .hero-deck { max-width: 26em; color: var(--quiet); line-height: 1.95; }
-.hero-links { display: flex; align-items: center; gap: 1.7rem; margin-top: 1.75rem; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.7rem; margin-top: 1.75rem; }
 .button, .ink-link, .work-action { font-size: .94rem; font-weight: 600; }
 .button { padding: .65rem 1.55rem; border-radius: 3px; color: var(--button-ink); background: var(--green); }
 .button:hover { background: var(--ink); }
@@ -66,17 +66,10 @@ h1 em { font-style: normal; color: var(--green); }
 .section h2 i { color: var(--quiet); font: italic 400 .54em/1 var(--roman); letter-spacing: -.025em; }
 .filter-group { display: flex; align-items: center; gap: .3rem; }
 .filter-chip { padding: .3rem .95rem; min-height: 2.5rem; border: 1px solid transparent; background: transparent; font-size: .9rem; border-radius: 2rem; }
-.filter-chip:hover, .experience-card:hover { background: var(--tint); }
-.filter-chip.active, .experience-card.active { background: var(--green); color: var(--button-ink); }
+.filter-chip:hover { background: var(--tint); }
+.filter-chip.active { background: var(--green); color: var(--button-ink); }
 .journal-tools { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: .75rem 0 1.2rem; color: var(--quiet); }
-.journal-tools summary { width: fit-content; padding-block: .25rem; font-size: .92rem; }
 .journal-tools p { flex-shrink: 0; font-size: .85rem; }
-.topics { flex: 1; min-width: 0; }
-.experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .5rem; padding: .7rem 0; }
-.experience-card { border: 1px solid var(--line); background: transparent; border-radius: .25rem; display: flex; flex-direction: column; align-items: center; padding: .4rem; font-size: .88rem; }
-.experience-art { width: 4.4rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.experience-art .art-fill { stroke: none; fill: currentColor; fill-opacity: .15; }
-.experience-art .art-faint { opacity: .35; }
 .entries { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem,5vw,5rem); align-content: start; }
 .journal-card[hidden] { display: none; }
 .journal-card a { display: block; height: 100%; }
@@ -109,6 +102,22 @@ h1 em { font-style: normal; color: var(--green); }
 .about-copy .about-lead { font: 600 clamp(1.2rem,2vw,1.6rem)/1.6 var(--serif); color: var(--ink); }
 .about-copy p+p { margin-top: .8rem; }
 footer { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--quiet); }
+.now-title { margin: 1.2rem 0 .35rem; font-size: 1.05rem; }
+.post { max-width: 40rem; margin: 0 auto; padding: clamp(2rem,5vw,4rem) 0; }
+.post-back, .eyebrow, .post-deck, .post-note, .related span { color: var(--quiet); }
+.post-back, .eyebrow, .post-note, .related span { font-size: .88rem; }
+.post-header { margin: 2rem 0; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+.post h1 { font-size: clamp(1.9rem,4.5vw,3rem); line-height: 1.45; }
+.post-body { line-height: 1.95; }
+.post-body p + p, .post-body h2 { margin-top: 1.1em; }
+.post-body h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.post-app-link { display: flex; gap: .85rem; align-items: center; background: var(--tint); margin: 1.5rem 0 .5rem; padding: .85rem; }
+.post-app-link small, .related span { display: block; }
+.launch-arrow { margin-left: auto; }
+.post-note { margin-bottom: 1.5rem; }
+.related { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.related a { font: 600 1.2rem/1.8 var(--serif); }
+.post a:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 0; }
   h1 { font-size: clamp(2.5rem,7.6vw,3.6rem); margin: .75rem 0; }
@@ -117,7 +126,6 @@ footer { display: flex; align-items: center; justify-content: space-between; pad
   .hero-art img { aspect-ratio: 1.8; object-fit: cover; object-position: 50% 66%; }
   .entries, .works, .about { grid-template-columns: 1fr; }
   .journal-card.feature { grid-row: auto; padding-bottom: 1.25rem; }
-  .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .works, .about { gap: 1.3rem; }
   .app-art img { width: min(74%, 21rem); }
   .section { padding-top: 1.35rem; }
