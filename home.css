@@ -142,3 +142,10 @@ footer { display: flex; align-items: center; justify-content: space-between; pad
 }
 @media (max-width: 370px) { .brand-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.media-grid article { min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
+.media-grid h3 { margin-bottom: .6rem; overflow-wrap: anywhere; }
+.media-grid audio, .media-grid video { width: 100%; max-width: 38rem; display: block; }
+.media-grid video, .media-grid img { max-height: 26rem; object-fit: contain; }
+footer { gap: .75rem; flex-wrap: wrap; }

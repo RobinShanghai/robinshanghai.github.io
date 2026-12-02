@@ -1,0 +1,22 @@
+---
+layout: null
+---
+[
+{%- assign first_item = true -%}
+{%- assign media_files = site.static_files | sort: "path" -%}
+{%- for item in media_files -%}
+  {%- assign prefix = item.path | slice: 0, 7 -%}
+  {%- if prefix == '/media/' -%}
+    {%- assign ext = item.extname | downcase -%}
+    {%- case ext -%}
+      {%- when '.mp3', '.m4a', '.aac', '.wav', '.ogg', '.flac' -%}{%- assign kind = 'audio' -%}
+      {%- when '.mp4', '.m4v', '.webm', '.mov' -%}{%- assign kind = 'video' -%}
+      {%- when '.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif' -%}{%- assign kind = 'image' -%}
+      {%- else -%}{%- continue -%}
+    {%- endcase -%}
+    {%- unless first_item -%},{%- endunless -%}
+    {"kind":{{ kind | jsonify }},"title":{{ item.basename | jsonify }},"path":{{ item.path | jsonify }}}
+    {%- assign first_item = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]
