@@ -1,17 +1,5 @@
 'use strict';
 
-const meanings = {
-  比肩: ['按自己的判断做事', '做选择时，容易先问自己认不认同，也会留意同伴怎样选择。'],
-  劫财: ['愿意竞争，主动争取', '遇到大家都想要的机会，倾向于加入竞争，为自己争一份。'],
-  食神: ['在兴趣里投入和创造', '碰到好玩的题目，愿意花时间琢磨做法，享受把自己的点子做出来。'],
-  伤官: ['追问规则，尝试新办法', '遇到一句“一向如此”，容易接着问为什么，也愿意提出不同的做法。'],
-  正财: ['看重稳定、可积累的回报', '更容易认同一分耕耘一分收获，愿意把事情一件件做实。'],
-  偏财: ['寻找有弹性的回报', '面对按部就班的收入和一次更大的机会，后者更容易引起兴趣。'],
-  正官: ['在意规矩与责任', '接手一件事时，会留意自己的职责，也关心怎样把事情办得合乎规矩。'],
-  七杀: ['迎着压力作决断', '局面需要有人拿主意时，倾向于尽快作出选择、扛起眼前的任务。'],
-  正印: ['重视学习与理解', '遇到问题，愿意先读一读、想一想，把道理弄明白再行动。'],
-  偏印: ['喜欢钻研，愿意独自深想', '一个少有人问的问题，也可能让自己琢磨很久，想一直追到根上。']
-};
 const columns = [['Year','年柱'],['Month','月柱'],['Day','日柱'],['Time','时柱']];
 const $ = id => document.getElementById(id);
 const date = $('date'), time = $('time'), unknown = $('unknown');
@@ -50,69 +38,80 @@ function possibleCharts(iso, hm) {
     for (const sect of late ? [2,1] : [2]) {
       const chart = makeChart(parts,from,Boolean(hm),sect);
       const key = chart.map(p=>p.stem+p.branch).join(' ');
-      const period = clock(from)+'–'+clock(until-1)+(late ? (sect===2?'（零点换日）':'（子初换日）') : '');
+      const period = clock(from)+'–'+clock(until-1)+(late ? (sect===2?'（算作当天）':'（算作第二天）') : '');
       if (!options.has(key)) options.set(key,{chart,periods:[]});
       options.get(key).periods.push(period);
     }
   }
   return [...options.values()];
 }
-function relation(month,day) {
-  const a=elements.indexOf(month.lower), b=elements.indexOf(day.lower);
-  if (a===b) return '两处都属'+month.lower+'，底层兴趣和自己说得清的想法，在这层读法里方向相近。';
-  const diff=(b-a+5)%5, generates=diff===1||diff===4, forward=diff===1||diff===2;
-  const first=forward?month:day, second=forward?day:month;
-  if (generates) return first.lower+'生'+second.lower+'。'+(forward?'月令生日支，底层兴趣容易支持自己想做的事。':'日支生月令，自己有意去做的事，也容易滋养原本的兴趣。');
-  return first.lower+'克'+second.lower+'。两种动机可能互相牵制。按本课的轻重次序，遇到取舍时，先观察月令所指的倾向。';
+const photoDescriptions = [
+  '踩着滑板往前溜的水豚','系紧头带冲刺的水豚','兴致勃勃玩发条陀螺的水豚','拿着地图另画路线的水豚',
+  '往小猪存钱罐投硬币的水豚','用望远镜寻找机会的水豚摊主','拿着夹板核对名单的水豚','伸手稳稳接住纸箱的水豚',
+  '窝在扶手椅里捧书的水豚','在台灯下研究拼图的水豚侦探','守着小笼包、茶壶和汤面的水豚','拍着铃鼓唱歌跳舞的水豚'
+];
+function portrait(person) {
+  return '<img width="362" height="362" src="art/role-'+String(person.picture).padStart(2,'0')+'.webp" alt="'+photoDescriptions[person.picture]+'">';
+}
+function panel(label, person, text) {
+  return '<div class="panel">'+portrait(person)+'<div><span class="caption">'+label+'</span><h3>'+person.title+'</h3><p>'+text+'</p></div></div>';
 }
 function read(chart) {
   const [,month,day]=chart;
-  const face=chart.filter((_,i)=>i!==2), known=chart.length===4;
-  const table='<table aria-label="四柱与十神"><thead><tr><th scope="col">位置</th>'+columns.map(c=>'<th scope="col">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+
-    [['天干','stem','face'],['地支','branch','inner']].map(([title,key,role])=>'<tr><th scope="row">'+title+'</th>'+columns.map((_,i)=>chart[i]?'<td><strong>'+chart[i][key]+'</strong><small>'+chart[i][role]+'</small></td>':'<td>未定</td>').join('')+'</tr>').join('')+'</tbody></table>';
-  const point=(label,p)=>'<div class="point"><div class="eyebrow">'+label+' · '+p.branch+'（'+p.inner+'）</div><h3>'+meanings[p.inner][0]+'</h3><p>'+meanings[p.inner][1]+'</p></div>';
-  const faceNotes=face.map(p=>{
-    const roots=chart.filter(c=>c.lower===p.upper).map(c=>c.label[0]+'支'+c.branch);
-    const basis=roots.length?'地支的'+roots.join('、')+'也属'+p.upper+'，这份外在表现有内在呼应。':
-      known?'四支本气都没有同属'+p.upper+'的字，这一点在外表上更容易看到。':'已知三支本气暂未见同属'+p.upper+'的字，是否另有呼应要看时柱。';
-    return '<li><b>'+p.label[0]+'干'+p.stem+' · '+p.face+'</b>　'+meanings[p.face][0]+'。'+basis+'</li>';
-  });
-  const surface=p=>{
-    const matches=face.filter(c=>c.upper===p.lower).map(c=>c.label[0]+'干'+c.stem);
-    if(matches.length) return matches.join('、')+'与它同属'+p.lower+'，别人也较容易看到这一面。';
-    if(day.upper===p.lower) return '它与日元同属'+p.lower+'，读作对自身的呼应；其余已知天干未见同类。';
-    return known?'三处外显天干均未见同类，这一面可能要相处久了才看得到。':'已知外显天干未见同类，时干是否透出仍待确认。';
-  };
-  const branches=chart.map(c=>c.branch);
-  const signals=['申子辰','亥卯未','寅午戌','巳酉丑','辰戌','丑未'].filter(group=>[...group].every(b=>branches.includes(b)));
-  return table+'<div class="points">'+point('月令 / 潜在驱动力',month)+point('日支 / 能察觉的想法',day)+'</div>'+
-    '<div class="notes"><h3>这两种动机合不合拍？</h3><p>'+relation(month,day)+'</p></div>'+
-    '<div class="notes"><h3>别人容易看到哪一面？</h3><p>以日干'+day.stem+'为“我”，来看其余天干。</p><ul>'+faceNotes.join('')+'</ul><p><b>月令'+month.branch+' · '+month.inner+'　</b>'+surface(month)+'</p><p><b>日支'+day.branch+' · '+day.inner+'　</b>'+surface(day)+'</p></div>'+
-    (signals.length?'<p class="caution">盘中同时出现'+signals.join('、')+'。课堂提醒，地支组合可能改变原来的读法。以上保留本气直读，合化或冲库是否成立需另看全盘。</p>':'');
+  const core=getCharacter(month.inner,month.lower), voice=getCharacter(day.inner,day.lower);
+  const outer=chart.filter((_,i)=>i!==2);
+  // Lead with a visible trait that has support below. Keep the other distinct
+  // visible traits as short asides, instead of counting repeated stems as votes.
+  const hasRoot=p=>chart.some(q=>q.lower===p.upper);
+  const lead=outer.find(p=>p.upper===month.lower) || outer.find(hasRoot) || outer[0];
+  const publicSide=getCharacter(lead.face,lead.upper);
+  const others=[...new Set(outer.map(p=>getCharacter(p.face,p.upper)))].filter(p=>p!==publicSide);
+  const difference=(elements.indexOf(day.lower)-elements.indexOf(month.lower)+5)%5;
+  const aligned=['嘴上惦记的事，通常也是你腾出空就会去做的事。','一玩到自己喜欢的东西，就更有劲去做原本想做的事。','计划列得好好的，真遇到心头好，日程表很可能要往后挪一格。','心里常有两件事抢时间。实在选不出，看看自己不知不觉把下午花在哪儿。','有时候只是去办件正事，办着办着，倒给真正喜欢的事腾出了地方。'][difference];
+  const visible=outer.some(p=>p.upper===month.lower);
+  const seen=visible?'朋友大概一眼就能认出封面上那只你。':chart.length===4?'要跟你熟一点，才容易撞见封面上那只你。':'光凭记得的生日，封面上的这一面可能还没全露出来。';
+  const main='<article class="photo"><div class="lead">'+portrait(core)+'<div class="lead-copy"><p class="caption">你的性格照</p><h2 id="result-title" tabindex="-1">'+core.title+'</h2><p class="quote">“'+core.quote+'”</p><p>'+core.scene+'</p></div></div>';
+  const strip='<div class="strip">'+panel('你自己说',voice,voice.wish)+panel('朋友眼里',publicSide,publicSide.first)+'</div>';
+  const notes='<div class="tails"><p>'+aligned+seen+'</p></div></article>';
+  const extra=others.length?'<details class="invite"><summary>再听朋友补两句</summary>'+others.map(p=>'<p>'+p.first+'</p>').join('')+'</details>':'';
+  return main+strip+notes+'<details class="invite"><summary>周末怎么约得动你？</summary><p>'+core.invitation+'</p></details>'+extra;
 }
-function reset() {
-  time.disabled=unknown.checked; time.required=!unknown.checked;
-  $('result').hidden=true; $('status').textContent='';
+function syncTime(){
+  time.disabled=unknown.checked;
+  time.required=!unknown.checked;
 }
-$('form').addEventListener('input',reset);
-$('form').addEventListener('submit',event=>{
-  event.preventDefault();
+function openStudio(){
+  $('result').hidden=true;
+  $('studio').hidden=false;
+  date.focus();
+}
+$('unknown').addEventListener('change',syncTime);
+$('again').addEventListener('click',openStudio);
+function showPhoto(isSample) {
   const options=possibleCharts(date.value,unknown.checked?'':time.value);
+  $('stamp').textContent=(isSample?'照相馆样片':'你的生日底片')+' · '+date.value+(unknown.checked?' · 时间不详':' · '+time.value);
   const choices=$('choices');choices.replaceChildren();
-  $('stamp').textContent=date.value+' · '+(unknown.checked?'时辰未知，仅看三柱':time.value+' 北京时间');
   const show=i=>{$('reading').innerHTML=read(options[i].chart);};
   if(options.length>1){
     const label=document.createElement('label');
-    label.textContent='时刻或换日口径会影响结果，选择要查看的排盘';
+    label.className='variant';
+    label.textContent=unknown.checked?'这天出生早晚可能拍出不同的你。选个时间段看看。':'这个时间刚好在分界附近，可以看看两种照片。';
     const select=document.createElement('select');
     options.forEach((o,i)=>select.add(new Option(o.periods.join(' / '),String(i))));
     select.addEventListener('change',()=>show(Number(select.value)));
     label.append(select);choices.append(label);
   }
-  show(0);$('result').hidden=false;$('status').textContent='';
-  $('result-title').focus();
-});
+  show(0);
+  $('studio').hidden=true;$('result').hidden=false;
+  $('result-title').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+$('form').addEventListener('submit',event=>{event.preventDefault();showPhoto(false);});
 $('sample').addEventListener('click',()=>{
-  date.value='2000-01-07';time.value='09:30';unknown.checked=false;reset();
-  $('form').requestSubmit();
+  const saved=[date.value,time.value,unknown.checked];
+  date.value='2000-04-08';time.value='12:00';unknown.checked=false;
+  showPhoto(true);
+  [date.value,time.value,unknown.checked]=saved;
+  syncTime();
 });
+syncTime();

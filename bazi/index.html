@@ -2,25 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ef"><title>四柱看性格 · Robin 的人生实验室</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="vendor/lunar.js"></script><script defer src="app.js"></script>
+<meta name="theme-color" content="#fff7df"><meta name="description" content="把生日放进弄堂里的漫画照相馆，洗出一张属于你的水豚性格照。">
+<title>生日照相馆 · Robin 的人生实验室</title>
+<link rel="stylesheet" href="style.css?v=studio1">
+<script defer src="vendor/lunar.js"></script><script defer src="characters.js?v=studio1"></script><script defer src="app.js?v=studio1"></script>
 </head>
-<body><div class="page">
-<header><a href="../#projects">‹ 返回人生实验室</a><span>Robin · My Life Lab</span></header>
-<main>
-<div class="intro"><p class="label">传统文化 / 四柱练习</p><h1>四柱看性格</h1>
-<p>别人看到的你，和你心里在意的事，有多少重合？从自己的生辰开始，读一读月令、日支和天干。</p></div>
-<form id="form">
-<div class="inputs"><label>公历出生日期<input required id="date" type="date" min="1900-01-01" max="2100-12-31"></label>
-<label>出生时间（北京时间）<input id="time" required type="time"></label>
-<label class="check"><input type="checkbox" id="unknown">不知道时辰</label></div>
-<p class="hint">按东八区标准时间排盘。出生记录若使用夏令时，须先减去夏令时偏移。生辰只在此设备上计算。</p>
-<div class="actions"><button type="submit">查看性格解读</button><button type="button" class="plain" id="sample">试一个示例</button></div>
-</form>
-<p role="status" id="status" class="hint"></p>
-<section id="result" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">我的读盘笔记</h2>
-<p id="stamp"></p><div id="choices"></div><div id="reading"></div></section>
-<details><summary>关于这份课堂练习</summary><p>这份练习依照第一课，从日干的视角看月令、日支和外显天干。地支先读本气，按五行对照内外。遇到合化、冲库等情况，仍需结合全盘另读。结果供传统文化学习与自我观察。</p><p>历法采用 lunar-javascript，以立春换年、交节换月。输入精确到分钟；遇交节边界会列出可能的排盘。已知是晚子时可对照两种换日口径。此页使用北京时间，不做出生地真太阳时校正。</p></details>
-<noscript>请开启 JavaScript 以使用本地排盘。</noscript>
-</main></div></body></html>
+<body><div class="shell"><header><a href="../#projects">‹ 人生实验室</a><span>Robin’s Photo Club</span></header>
+<main><section id="studio" aria-labelledby="title"><div class="cover">
+<div class="cover-art"><img src="art/cover.webp" width="1080" height="720" alt="上海弄堂里，水豚摄影师按下快门，两位朋友举着小笼包、戴着墨镜抢镜头"></div>
+<div class="cover-copy"><p class="kicker">水豚漫画馆</p><h1 id="title">生日照相馆</h1><p>朋友喊你出门，你先问「都有谁」，还是「吃哪家」？把生日递给摄影师，看看哪只水豚最像你。</p></div></div>
+<form id="form"><div class="fields"><label>你的阳历生日<input id="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
+<label>几点出生？<input id="time" type="time" required></label><label class="check"><input id="unknown" type="checkbox">时间记不清了</label></div>
+<p class="fine">按北京时间填写（东八区标准时间）。生日只在你的设备上用来出图。</p>
+<div class="actions"><button type="submit">咔嚓！拍我的性格照</button><button type="button" class="plain" id="sample">先看看样片</button></div></form></section>
+<section id="result" hidden aria-labelledby="result-title"><div class="result-head"><span id="stamp"></span><button type="button" class="link" id="again">换个生日重拍</button></div><div id="choices"></div><div id="reading"></div></section>
+<noscript>打开浏览器的 JavaScript，就能拍照了。</noscript></main>
+<footer>灵感来自 Robin 的八字课，用一张漫画聊聊性格。</footer></div></body></html>
