@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ef"><title>四柱看性格 · Robin 的人生实验室</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/lunar.js"></script><script defer src="app.js"></script>
+</head>
+<body><div class="page">
+<header><a href="../#projects">‹ 返回人生实验室</a><span>Robin · My Life Lab</span></header>
+<main>
+<div class="intro"><p class="label">传统文化 / 四柱练习</p><h1>四柱看性格</h1>
+<p>别人看到的你，和你心里在意的事，有多少重合？从自己的生辰开始，读一读月令、日支和天干。</p></div>
+<form id="form">
+<div class="inputs"><label>公历出生日期<input required id="date" type="date" min="1900-01-01" max="2100-12-31"></label>
+<label>出生时间（北京时间）<input id="time" required type="time"></label>
+<label class="check"><input type="checkbox" id="unknown">不知道时辰</label></div>
+<p class="hint">按东八区标准时间排盘。出生记录若使用夏令时，须先减去夏令时偏移。生辰只在此设备上计算。</p>
+<div class="actions"><button type="submit">查看性格解读</button><button type="button" class="plain" id="sample">试一个示例</button></div>
+</form>
+<p role="status" id="status" class="hint"></p>
+<section id="result" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">我的读盘笔记</h2>
+<p id="stamp"></p><div id="choices"></div><div id="reading"></div></section>
+<details><summary>关于这份课堂练习</summary><p>这份练习依照第一课，从日干的视角看月令、日支和外显天干。地支先读本气，按五行对照内外。遇到合化、冲库等情况，仍需结合全盘另读。结果供传统文化学习与自我观察。</p><p>历法采用 lunar-javascript，以立春换年、交节换月。输入精确到分钟；遇交节边界会列出可能的排盘。已知是晚子时可对照两种换日口径。此页使用北京时间，不做出生地真太阳时校正。</p></details>
+<noscript>请开启 JavaScript 以使用本地排盘。</noscript>
+</main></div></body></html>
