@@ -4,17 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff7df"><meta name="description" content="把生日放进弄堂里的漫画照相馆，洗出一张属于你的水豚性格照。">
 <title>生日照相馆 · Robin 的人生实验室</title>
-<link rel="stylesheet" href="style.css?v=studio1">
-<script defer src="vendor/lunar.js"></script><script defer src="characters.js?v=studio1"></script><script defer src="app.js?v=studio1"></script>
+<link rel="stylesheet" href="style.css?v=studio2">
+<script defer src="vendor/lunar.js"></script><script defer src="characters.js?v=studio1"></script><script defer src="birthday.js?v=1"></script><script defer src="app.js?v=studio2"></script>
 </head>
 <body><div class="shell"><header><a href="../#projects">‹ 人生实验室</a><span>Robin’s Photo Club</span></header>
 <main><section id="studio" aria-labelledby="title"><div class="cover">
 <div class="cover-art"><img src="art/cover.webp" width="1080" height="720" alt="上海弄堂里，水豚摄影师按下快门，两位朋友举着小笼包、戴着墨镜抢镜头"></div>
 <div class="cover-copy"><p class="kicker">水豚漫画馆</p><h1 id="title">生日照相馆</h1><p>朋友喊你出门，你先问「都有谁」，还是「吃哪家」？把生日递给摄影师，看看哪只水豚最像你。</p></div></div>
-<form id="form"><div class="fields"><label>你的阳历生日<input id="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
+<form id="form"><div class="fields"><div class="birthday"><label for="date">你的阳历生日</label><div class="date-box"><input id="date" type="text" inputmode="numeric" required placeholder="如 19980615" aria-describedby="birthday-help"><button type="button" id="pick" aria-haspopup="dialog">选日期</button></div><small id="birthday-help">可直接输入 8 位数字，也可以点选日期。</small></div>
 <label>几点出生？<input id="time" type="time" required></label><label class="check"><input id="unknown" type="checkbox">时间记不清了</label></div>
 <p class="fine">按北京时间填写（东八区标准时间）。生日只在你的设备上用来出图。</p>
 <div class="actions"><button type="submit">咔嚓！拍我的性格照</button><button type="button" class="plain" id="sample">先看看样片</button></div></form></section>
 <section id="result" hidden aria-labelledby="result-title"><div class="result-head"><span id="stamp"></span><button type="button" class="link" id="again">换个生日重拍</button></div><div id="choices"></div><div id="reading"></div></section>
-<noscript>打开浏览器的 JavaScript，就能拍照了。</noscript></main>
+<dialog id="calendar" aria-labelledby="calendar-title">
+  <h2 id="calendar-title" tabindex="-1" autofocus>选阳历生日</h2>
+  <div class="date-columns">
+    <section><h3>年</h3><div class="scroll-list" id="years" role="group" aria-label="年份"></div></section>
+    <section><h3>月</h3><div class="scroll-list" id="months" role="group" aria-label="月份"></div></section>
+    <section><h3>日</h3><div class="scroll-list" id="days" role="group" aria-label="日期"></div></section>
+  </div>
+  <div class="calendar-actions"><button type="button" class="plain" id="cancel-date">取消</button><button type="button" id="use-date">使用这个生日</button></div>
+</dialog><noscript>打开浏览器的 JavaScript，就能拍照了。</noscript></main>
 <footer>灵感来自 Robin 的八字课，用一张漫画聊聊性格。</footer></div></body></html>

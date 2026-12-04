@@ -106,7 +106,8 @@ function showPhoto(isSample) {
   $('result-title').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
-$('form').addEventListener('submit',event=>{event.preventDefault();showPhoto(false);});
+$('form').addEventListener('submit',event=>{event.preventDefault();
+  if (birthdayPicker.normalize()) showPhoto(false);});
 $('sample').addEventListener('click',()=>{
   const saved=[date.value,time.value,unknown.checked];
   date.value='2000-04-08';time.value='12:00';unknown.checked=false;
