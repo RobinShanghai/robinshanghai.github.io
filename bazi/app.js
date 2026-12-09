@@ -70,7 +70,9 @@ function read(chart,sign) {
   const visible=outer.some(p=>p.upper===month.lower);
   const seen=visible?'你下意识会做的事，平时也容易表现出来。朋友看完这张照片，可能会说“这不就是你嘛！”':chart.length===4?'要跟你熟一点，才容易撞见你下意识的这一面。':'光凭记得的生日，你的第一反应可能还没全露出来。';
   const main='<article class="photo"><div class="lead">'+printPhoto(sign)+'<div class="lead-copy"><p class="caption">你的第一反应 · 属'+sign+'</p><h2 id="result-title" tabindex="-1">'+core.title+'</h2><p class="quote">“'+core.quote+'”</p><p>'+core.scene+'</p></div></div>';
-  const strip='<div class="strip">'+panel('你自己说',voice,voice.wish)+panel('朋友眼里',publicSide,publicSide.first)+'</div>';
+  const strip=voice.picture===publicSide.picture
+    ? '<div class="strip together"><div class="panel">'+portrait(voice)+'<div><h3>'+voice.title+(voice.title===publicSide.title?'':' · '+publicSide.title)+'</h3><p><b class="caption">你自己说　</b>'+voice.wish+'</p><p><b class="caption">朋友眼里　</b>'+publicSide.first+'</p></div></div></div>'
+    : '<div class="strip">'+panel('你自己说',voice,voice.wish)+panel('朋友眼里',publicSide,publicSide.first)+'</div>';
   const notes='<div class="tails"><p>'+seen+'</p></div></article>';
   const extra=others.length?'<details class="invite"><summary>再听朋友补两句</summary>'+others.map(p=>'<p>'+p.first+'</p>').join('')+'</details>':'';
   return main+strip+notes+scenes(month,day,core,difference)+extra;

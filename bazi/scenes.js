@@ -47,7 +47,7 @@ function scenes(month,day,core,difference) {
     : '可你心里还惦记着“'+wish[2]+'”。'+verdict;
   return '<section class="stories"><h3>加洗三张花絮</h3>'+
     '<details class="invite" open><summary>01　约好的店，到了才发现歇业</summary><p class="quote">“'+impulse[0]+'”</p><p>'+color[1]+'</p><p>'+twist+'</p></details>'+
-    '<details class="invite"><summary>02　什么样的搭子最对味？</summary><p>'+wish[1]+'</p><p><b>周末约你的小窍门</b>　'+core.invitation+'</p></details>'+
+    '<details class="invite"><summary>02　什么样的搭子最对味？</summary><p>'+wish[1]+'</p><div class="outing">'+portrait(core)+'<p><b>周末约你的小窍门</b><br>'+core.invitation+'</p></div></details>'+
     '<details class="invite"><summary>03　今天想练哪一招？</summary><p>先从你顺手的「'+color[0]+'」开始，也可以换一招试试。</p><div class="tasks">'+
     Object.entries(mood).map(([key,v])=>'<button type="button" data-task="'+key+'" aria-pressed="'+(key===month.lower)+'">'+v[2]+'</button>').join('')+
     '</div><p id="task-note" aria-live="polite">'+color[3]+'</p></details></section>';

@@ -32,3 +32,6 @@
 .tasks button[aria-pressed=true]{background:var(--green);color:white}
 #task-note{padding:.85rem;background:#ffefbe;border-radius:.4rem;margin:.9rem 0 .25rem}
 @media(max-width:43rem){.print{width:min(62%,15rem);margin:1.4rem 0 1.2rem}.print figcaption{font-size:.89rem}.lead-copy h2{font-size:1.85rem}#previews .animal{width:2.65rem}.result-head{gap:.2rem .7rem}.variant{min-width:0}.variant select{display:block;min-width:0}.cover-copy>p{font-size:.95rem}}
+.together{grid-template-columns:1fr}.together .panel,.outing{display:grid;grid-template-columns:minmax(5rem,9rem) 1fr;align-items:center;gap:1.2rem}
+.together p{margin-top:.45rem}.outing{margin:.75rem 0}.outing img{display:block;width:100%;height:auto;border-radius:.5rem}
+@media(max-width:43rem){.together .panel,.outing{grid-template-columns:5.25rem 1fr;gap:.75rem;align-items:start}.outing p{padding:0}.together h3{margin-top:0}}
