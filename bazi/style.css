@@ -18,3 +18,17 @@
 .scroll-list button[aria-pressed=true]{background:var(--green);color:white}.scroll-list button:focus-visible{outline-offset:-3px}
 .calendar-actions{justify-content:space-between}#use-date:disabled{opacity:.5}
 @media(max-width:43rem){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.birthday{grid-column:1/-1}.fields .check{grid-column:auto;align-self:end;margin:0;min-height:2.9rem}}
+
+.animal{display:block;aspect-ratio:1;background:white url(art/zodiac.webp) no-repeat;background-size:400% 300%}
+#previews{display:flex;gap:.45rem;margin-top:1.05rem}
+#previews .animal{width:min(17%,3.45rem);border-radius:50%;border:1.5px solid var(--ink);box-shadow:1px 2px var(--ink)}
+#previews .animal:nth-child(even){transform:translateY(-.3rem) rotate(6deg)}
+.print{align-self:center;justify-self:center;width:min(84%,20rem);background:white;border:var(--rule);border-radius:.35rem;box-shadow:4px 5px var(--ink);padding:3% 3% .65rem;transform:rotate(-3deg);margin:2rem 0}
+.print figcaption{text-align:center;font-weight:800;letter-spacing:.08em;color:var(--red);padding-top:.42rem}
+.stories{margin-top:2rem}.stories h3{font-size:1.45rem}
+.stories .invite{margin:1rem 0}.invite .quote{margin:0}.invite summary{padding:.2rem 0}
+.tasks{display:flex;flex-wrap:wrap;gap:.6rem;margin:.85rem 0 .25rem}
+.tasks button{font-size:.92rem;padding:.45rem .7rem;background:white;color:var(--green);box-shadow:none;border:1.5px solid var(--green)}
+.tasks button[aria-pressed=true]{background:var(--green);color:white}
+#task-note{padding:.85rem;background:#ffefbe;border-radius:.4rem;margin:.9rem 0 .25rem}
+@media(max-width:43rem){.print{width:min(62%,15rem);margin:1.4rem 0 1.2rem}.print figcaption{font-size:.89rem}.lead-copy h2{font-size:1.85rem}#previews .animal{width:2.65rem}.result-head{gap:.2rem .7rem}.variant{min-width:0}.variant select{display:block;min-width:0}.cover-copy>p{font-size:.95rem}}

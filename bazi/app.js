@@ -56,7 +56,7 @@ function portrait(person) {
 function panel(label, person, text) {
   return '<div class="panel">'+portrait(person)+'<div><span class="caption">'+label+'</span><h3>'+person.title+'</h3><p>'+text+'</p></div></div>';
 }
-function read(chart) {
+function read(chart,sign) {
   const [,month,day]=chart;
   const core=getCharacter(month.inner,month.lower), voice=getCharacter(day.inner,day.lower);
   const outer=chart.filter((_,i)=>i!==2);
@@ -67,14 +67,13 @@ function read(chart) {
   const publicSide=getCharacter(lead.face,lead.upper);
   const others=[...new Set(outer.map(p=>getCharacter(p.face,p.upper)))].filter(p=>p!==publicSide);
   const difference=(elements.indexOf(day.lower)-elements.indexOf(month.lower)+5)%5;
-  const aligned=['嘴上惦记的事，通常也是你腾出空就会去做的事。','一玩到自己喜欢的东西，就更有劲去做原本想做的事。','计划列得好好的，真遇到心头好，日程表很可能要往后挪一格。','心里常有两件事抢时间。实在选不出，看看自己不知不觉把下午花在哪儿。','有时候只是去办件正事，办着办着，倒给真正喜欢的事腾出了地方。'][difference];
   const visible=outer.some(p=>p.upper===month.lower);
-  const seen=visible?'朋友大概一眼就能认出封面上那只你。':chart.length===4?'要跟你熟一点，才容易撞见封面上那只你。':'光凭记得的生日，封面上的这一面可能还没全露出来。';
-  const main='<article class="photo"><div class="lead">'+portrait(core)+'<div class="lead-copy"><p class="caption">你的性格照</p><h2 id="result-title" tabindex="-1">'+core.title+'</h2><p class="quote">“'+core.quote+'”</p><p>'+core.scene+'</p></div></div>';
+  const seen=visible?'你下意识会做的事，平时也容易表现出来。朋友看完这张照片，可能会说“这不就是你嘛！”':chart.length===4?'要跟你熟一点，才容易撞见你下意识的这一面。':'光凭记得的生日，你的第一反应可能还没全露出来。';
+  const main='<article class="photo"><div class="lead">'+printPhoto(sign)+'<div class="lead-copy"><p class="caption">你的第一反应 · 属'+sign+'</p><h2 id="result-title" tabindex="-1">'+core.title+'</h2><p class="quote">“'+core.quote+'”</p><p>'+core.scene+'</p></div></div>';
   const strip='<div class="strip">'+panel('你自己说',voice,voice.wish)+panel('朋友眼里',publicSide,publicSide.first)+'</div>';
-  const notes='<div class="tails"><p>'+aligned+seen+'</p></div></article>';
+  const notes='<div class="tails"><p>'+seen+'</p></div></article>';
   const extra=others.length?'<details class="invite"><summary>再听朋友补两句</summary>'+others.map(p=>'<p>'+p.first+'</p>').join('')+'</details>':'';
-  return main+strip+notes+'<details class="invite"><summary>周末怎么约得动你？</summary><p>'+core.invitation+'</p></details>'+extra;
+  return main+strip+notes+scenes(month,day,core,difference)+extra;
 }
 function syncTime(){
   time.disabled=unknown.checked;
@@ -88,10 +87,11 @@ function openStudio(){
 $('unknown').addEventListener('change',syncTime);
 $('again').addEventListener('click',openStudio);
 function showPhoto(isSample) {
+  const sign=Solar.fromYmd(...date.value.split("-").map(Number)).getLunar().getYearShengXiao();
   const options=possibleCharts(date.value,unknown.checked?'':time.value);
   $('stamp').textContent=(isSample?'照相馆样片':'你的生日底片')+' · '+date.value+(unknown.checked?' · 时间不详':' · '+time.value);
   const choices=$('choices');choices.replaceChildren();
-  const show=i=>{$('reading').innerHTML=read(options[i].chart);};
+  const show=i=>{$('reading').innerHTML=read(options[i].chart,sign);};
   if(options.length>1){
     const label=document.createElement('label');
     label.className='variant';
