@@ -1,57 +1,38 @@
-// JavaScript 负责交互：按钮被点击后，改变页面状态。
-// 第一个功能：深色模式（保存到本机浏览器）。
-const themeButton = document.querySelector('#themeButton');
-const themeLabel = document.querySelector('#themeLabel');
-const themeSymbol = document.querySelector('#themeSymbol');
-
-function safeReadTheme() {
-  try { return localStorage.getItem('mylifelab-theme'); }
-  catch { return null; } // 某些浏览器设置可能禁止本地储存。
-}
-
-function setTheme(theme) {
-  const isDark = theme === 'dark';
-  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-  themeButton.setAttribute('aria-pressed', String(isDark));
-  themeButton.setAttribute('aria-label', isDark ? '切换浅色模式' : '切换深色模式');
-  themeLabel.textContent = isDark ? '浅色' : '深色';
-  themeSymbol.textContent = isDark ? '☀' : '☾';
-  try { localStorage.setItem('mylifelab-theme', theme); } catch { /* 不支持也能使用 */ }
-}
-
-setTheme(safeReadTheme() === 'dark' ? 'dark' : 'light');
-themeButton.addEventListener('click', () => {
-  const isDark = document.documentElement.dataset.theme === 'dark';
-  setTheme(isDark ? 'light' : 'dark');
-});
-
-// 第二个功能：筛选公开日志的分类。
-const filterButtons = document.querySelectorAll('.filter-chip');
-const journalCards = document.querySelectorAll('.journal-card');
-const emptyMessage = document.querySelector('#emptyMessage');
-const journalStatus = document.querySelector('#journalStatus');
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    let visible = 0;
-    journalCards.forEach((card) => {
-      const show = filter === 'all' || card.dataset.category === filter;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-    filterButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    if (emptyMessage) emptyMessage.hidden = visible !== 0;
-    if (journalStatus) {
-      const label = button.textContent.trim();
-      journalStatus.textContent = `${filter === 'all' ? '全部日志' : label} · ${visible} 篇`;
-    }
+(() => {
+  const root = document.documentElement;
+  const themeButton = document.getElementById('themeButton');
+  function setTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#192821' : '#faf7ee';
+  }
+  setTheme(root.dataset.theme === 'dark');
+  themeButton.addEventListener('click', () => {
+    setTheme(root.dataset.theme !== 'dark');
+    try { localStorage.setItem('mylifelab-theme', root.dataset.theme); } catch {}
   });
-});
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-// 第三个功能：版权年份自动更新。
-document.querySelector('#year').textContent = new Date().getFullYear();
-
+  const grid = document.getElementById('journalGrid');
+  if (!grid) return;
+  const filters = document.querySelectorAll('[data-filter]');
+  const cards = grid.querySelectorAll('.journal-card');
+  function filterJournal(button) {
+    const category = button.dataset.filter;
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = category !== 'all' && category !== card.dataset.category;
+      if (!card.hidden) visible++;
+    }
+    for (const item of filters) {
+      item.classList.toggle('active', item === button);
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    grid.dataset.show = category;
+    document.getElementById('emptyMessage').hidden = visible > 0;
+    document.getElementById('journalStatus').textContent = button.textContent.trim() + ' · ' + visible + ' 篇';
+  }
+  filters.forEach(button => button.addEventListener('click', () => filterJournal(button)));
+  filterJournal(document.querySelector('[data-filter="all"]'));
+})();
