@@ -42,3 +42,10 @@
   .quick-card small {font-size:10px}
   .quick-card .plus {background:transparent}
 }
+
+.site-home{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-radius:22px;background:var(--lightgreen);color:var(--green);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.site-home:hover,.site-home:active{color:white;background:var(--green)}
+@media(max-width:1020px){.top-end .local-dot{display:none}}
+@media(max-width:760px){.top-end{gap:6px}.site-home{padding:0 9px;font-size:13px}.brand small{display:none}.brand{gap:6px}.brand b{letter-spacing:0}.topbar{padding:0 12px}}
+@media(min-width:641px) and (max-width:760px){.desktop-nav button{padding:10px 6px}.desktop-nav svg{display:none}}
+@media(min-width:360px) and (max-width:640px){.brand small{display:block;letter-spacing:1.6px}}

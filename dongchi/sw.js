@@ -1,5 +1,5 @@
-const CACHE = 'dongchi-shell-picnic-v2';
-const FILES = ['./','./index.html','./style.css?v=picnic','./app.js?v=picnic','./data.js','./assets/picnic.webp','./assets/weight.webp','./assets/activity.webp','./assets/food.webp','./icon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const CACHE = 'dongchi-shell-picnic-v3';
+const FILES = ['./','./index.html','./style.css?v=picnic3','./app.js?v=picnic3','./data.js','./assets/picnic.webp','./assets/weight.webp','./assets/activity.webp','./assets/food.webp','./icon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('dongchi-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
