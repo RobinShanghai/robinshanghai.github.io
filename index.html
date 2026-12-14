@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Robin 的人生实验室。玩《人生的变量》、拍张生肖照，读关于上海、骑行、吉他和表演的生活手记。">
   <title>Robin 的人生实验室 · My Life Lab</title>
-  <meta name="theme-color" content="#faf7ee">
-  <link rel="icon" href="assets/robin.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fffaf3">
+  <link rel="icon" href="assets/robin.svg?v=2" type="image/svg+xml">
   <script>try{if(localStorage.getItem('mylifelab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="home.css?v=20261214a">
-  <script src="script.js?v=20261214a" defer></script>
+  <link rel="stylesheet" href="home.css?v=river-2">
+  <script src="script.js?v=river-2" defer></script>
   <script src="media-gallery.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到主要内容</a>
   <header class="masthead wrap">
       <a class="brand" href="#top" aria-label="Robin 的人生实验室首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 50" fill="none" aria-hidden="true">
-  <circle cx="31" cy="17" r="12" fill="#dd713b"/>
+  <circle cx="31" cy="17" r="12" fill="#ea6333"/>
   <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 29Q9 26 18 17Q26 25 32 26L44 19Q48 26 53 28M7 34Q16 31 26 34T49 33M13 39Q17 37 25 39T43 39M21 44Q28 46 35 44"/>
   </g></svg><span class="signature">Robin<span>.</span></span><span class="brand-name">人生实验室</span></a>
@@ -25,7 +25,7 @@
     </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art"><img src="assets/riverside-ride.webp" srcset="assets/riverside-ride-small.webp 700w, assets/riverside-ride.webp 1280w" sizes="(max-width: 760px) 100vw, 67vw" width="1280" height="853" fetchpriority="high" alt="上海河畔，一位骑行者从梧桐树下经过，远处是石桥和陆家嘴。"></div>
+      <div class="hero-art" role="img" aria-label="上海河畔，穿橙色骑行服的车手沿梧桐树下的河岸骑向石桥，远处是陆家嘴。"></div>
       <div class="wrap">
         <div class="hero-copy">
           <p class="byline">你好，我是 <i lang="en">Robin</i></p>
@@ -49,7 +49,7 @@
           <p>在弄堂里拍张生肖照，看看你的星座、五行和十神。只记得生日也能拍。</p><span class="work-link">拍张性格照 <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </a>
         <a class="work dongchi" href="./dongchi/" target="_blank" rel="noopener noreferrer" aria-label="打开动吃动吃网页版（新标签页）">
-          <div class="poster"><img src="dongchi/assets/friends.svg" width="560" height="350" alt="动吃动吃里的卡通伙伴"></div>
+          <div class="poster"><img src="dongchi/assets/picnic.webp" width="1240" height="698" alt="小兔吃饭团，小熊举哑铃，一起在河边野餐"></div>
           <div class="work-title"><h3>动吃动吃</h3><span>生活记录工具</span></div>
           <p>记下今天吃了什么、运动了多久。攒上几天，翻一翻自己的生活小报告。</p><span class="work-link">开始记录 <svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </a>
@@ -65,6 +65,7 @@
       <div class="entries" id="journalGrid">
           <article class="journal-card" data-category="learning">
             <a href="journal/2026-12-03-after-class.html">
+              <img class="entry-art" src="assets/notes.webp" width="830" height="464" alt="" loading="lazy">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-12-03">2026.12.03</time><span>学习随笔</span></p>
                 <h3>空下来以后</h3><p class="entry-deck">十二月的第一堂八字课，让我想起自己平常怎么打发一个晚上。</p>
@@ -84,6 +85,7 @@
           </article>
           <article class="journal-card" data-category="life">
             <a href="journal/2026-11-10-life-interests.html">
+              <img class="entry-art" src="assets/guitar.webp" width="830" height="464" alt="" loading="lazy">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-10">2026.11.10</time><span>生活记录</span></p>
                 <h3>再改变一丢丢的生活</h3><p class="entry-deck">从武当山、旅行和吉他，到公路车和音乐剧。回头看看，这两年，我给生活添了些什么。</p>
@@ -93,6 +95,7 @@
           </article>
           <article class="journal-card" data-category="learning">
             <a href="journal/2026-11-09-lm-studio.html">
+              <img class="entry-art" src="assets/computer.webp" width="830" height="464" alt="" loading="lazy">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-09">2026.11.09</time><span>学习笔记</span></p>
                 <h3>旧电脑上，试着跑了个大模型</h3><p class="entry-deck">用 LM Studio 在旧电脑上跑了个蒸馏版大模型。总体还行，就是用惯了 GPT，一下子还有点不习惯。</p>
@@ -102,6 +105,7 @@
           </article>
           <article class="journal-card" data-category="learning">
             <a href="journal/2026-11-04-dongchi.html">
+              <img class="entry-art" src="assets/rain.webp" width="830" height="464" alt="" loading="lazy">
               <div class="entry-copy">
                 <p class="metadata"><time datetime="2026-11-04">2026.11.04</time><span>学习与创作</span></p>
                 <h3>上海雨天，在家做了一个「动吃动吃」</h3><p class="entry-deck">从想记录自己的身体、运动和饮食，到把 App 装进手机，再做成能分享的网页版。</p>

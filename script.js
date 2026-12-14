@@ -5,7 +5,7 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     themeButton.setAttribute('aria-pressed', String(dark));
     themeButton.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#192821' : '#faf7ee';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#091c30' : '#fffaf3';
   }
   setTheme(root.dataset.theme === 'dark');
   themeButton.addEventListener('click', () => {

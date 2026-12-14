@@ -28,12 +28,7 @@ const paths = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.book}</svg>`;
 function art(type) {
-  const inside = {
-    food: '<path d="M10 36h60c-2 21-15 29-30 29S12 57 10 36Z" fill="#f9fcf1"/><path d="M8 36q32-15 64 0M21 65h38M23 14q-7 8 1 15m17-17q-7 8 0 16m16-16q-7 8 0 16" fill="none"/><path d="m48 18 25-9m-23 15 25-9"/><path d="m29 46 2 1m19-1 2-1m-15 6q4 4 8-1"/>',
-    activity: '<path d="m14 41 39-14 7 17-39 14Z" fill="#fffdf3"/><rect x="7" y="29" width="14" height="35" rx="5" fill="#a6bd91" transform="rotate(-20 14 46)"/><rect x="55" y="10" width="14" height="35" rx="5" fill="#a6bd91" transform="rotate(-20 62 27)"/><path d="m32 38 1 1m10-5 1 1m-8 6q5 4 9-2M13 13l-3-5m9 3 2-5m43 54 4 3m-7 2 1 5"/>',
-    weight: '<rect x="12" y="13" width="56" height="57" rx="12" fill="#fffdf4"/><path d="M24 35a16 16 0 0 1 32 0Z" fill="#cbd8b7"/><path d="m40 34 5-11m-16 27 2 1m18-1 2-1m-15 7q5 5 9-1"/>'
-  };
-  return `<svg class="art-icon" viewBox="0 0 80 80" fill="none" stroke="#464c3c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inside[type]}</svg>`;
+  return `<img class="art-icon" src="./assets/${type}.webp" width="65" height="65" alt="">`;
 }
 function currentEntries() { return demo ? demoData : entries; }
 function toast(message) {
@@ -59,7 +54,7 @@ function nav(mobile = false) {
 }
 function render() {
   const content = { today: todayView, records: recordsView, reports: reportsView, settings: settingsView, about: aboutView }[tab]();
-  app.innerHTML = `${demo ? '<div class="demo-banner"><span>正在体验示例 · 这里的记录都是虚构的</span><button data-action="exit-demo">回到我的记录 ↗</button></div>' : ''}<header class="topbar"><a class="brand" href="#today" data-tab="today"><img src="./icon.svg" alt=""><div><b>动吃动吃</b><small>EAT · MOVE · FEEL GOOD</small></div></a>${nav()}<div class="top-end"><span class="local-dot">记录在本机</span><button class="icon-button" data-tab="about" aria-label="关于动吃动吃">♡</button></div></header><main class="workspace">${storageError && !demo ? `<div class="error-banner">${escapeHTML(storageError)}<button data-tab="settings">管理数据</button></div>` : ''}${content}</main><footer class="footer"><span>每一口、每一步，都值得记下来 <span class="footer-heart">♡</span></span><button data-tab="about">动吃动吃 · 一个小小的生活实验</button></footer>${nav(true)}`;
+  app.innerHTML = `${demo ? '<div class="demo-banner"><span>正在体验示例 · 这里的记录都是虚构的</span><button data-action="exit-demo">回到我的记录 ↗</button></div>' : ''}<header class="topbar"><a class="brand" href="#today" data-tab="today"><img src="./icon-192.png" alt=""><div><b>动吃动吃</b><small>EAT · MOVE · FEEL GOOD</small></div></a>${nav()}<div class="top-end"><span class="local-dot">记录在本机</span><button class="icon-button" data-tab="about" aria-label="关于动吃动吃">♡</button></div></header><main class="workspace">${storageError && !demo ? `<div class="error-banner">${escapeHTML(storageError)}<button data-tab="settings">管理数据</button></div>` : ''}${content}</main><footer class="footer"><span>每一口、每一步，都值得记下来 <span class="footer-heart">♡</span></span><button data-tab="about">动吃动吃 · 一个小小的生活实验</button></footer>${nav(true)}`;
 }
 function todayView() {
   const today = localDay();
@@ -70,7 +65,7 @@ function todayView() {
   const hour = new Date().getHours();
   const greeting = hour < 11 ? '早上好，开饭啦！' : hour < 17 ? '午后好，歇一小会儿' : '晚上好，今天辛苦啦';
   const weekday = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
-  return `<div class="dayline"><span class="eyebrow">MY LITTLE DAILY DIARY</span><span class="date">${weekday}</span></div><section class="hero"><div class="hero-copy"><span class="bubble-label">${greeting} ✦</span><h1>好好吃饭，<br>也要<span>好好动一动。</span></h1><p>把今天的小日常，记进生活里。<br>一点点就好，我们慢慢来。</p></div><img class="hero-art" src="./assets/friends.svg" alt="吃饭的小兔和举哑铃的小熊"><span class="hero-stamp">DAILY<br>小日常</span></section><div class="section-head"><h2>今天，记一点 <small>A LITTLE EVERY DAY</small></h2><p>从一件小事开始 ↙</p></div><section class="quick-grid" aria-label="快速记录">${[['food','吃了什么','每一餐，都算数'],['activity','动一动','散步也很棒'],['weight','记体重','关注自己的变化']].map(([type,title,description])=>`<button class="quick-card ${type}" data-add="${type}">${art(type)}<span><strong>${title}</strong><small>${description}</small></span><span class="plus" aria-hidden="true">+</span></button>`).join('')}</section><div class="dashboard-bottom"><div><div class="section-head"><h2>今天的小足迹</h2><span class="eyebrow">TODAY</span></div><section class="panel"><div class="stats"><div class="stat"><p class="stat-label">已记饮食</p><strong>${stats.meals}</strong><small>餐</small></div><div class="stat"><p class="stat-label">活动时长</p><strong>${stats.minutes}</strong><small>分钟</small></div><div class="stat"><p class="stat-label">最近体重</p><strong>${latestWeight ? latestWeight.weight : '—'}</strong><small>kg</small></div></div><div class="week-strip">${Array.from({length:7},(_,i)=>{const day = dateOffset(i - 6);return `<div class="day-cell ${data.some(e=>e.date===day)?'has':''} ${i===6?'today':''}"><span>${['日','一','二','三','四','五','六'][new Date(day+'T12:00:00').getDay()]}</span><i>${data.some(e=>e.date===day)?'✓':Number(day.slice(-2))}</i></div>`;}).join('')}</div></section></div><div><div class="section-head"><h2>刚刚记下的</h2><button class="text-button" data-tab="records">翻翻记录本 →</button></div><section class="panel">${daily.length ? daily.slice(-2).reverse().map(entryRow).join('') : `<div class="small-empty"><div class="empty-doodle">${art('food')}</div><div><p>今天的故事，等你来写。</p><small>点上面的卡片，记下第一笔吧。</small><button class="text-button" data-action="demo">先看看示例 ↗</button></div></div>`}</section></div></div>`;
+  return `<div class="dayline"><span class="eyebrow">MY LITTLE DAILY DIARY</span><span class="date">${weekday}</span></div><section class="hero"><div class="hero-copy"><span class="bubble-label">${greeting} ✦</span><h1>好好吃饭，<br>也要<span>好好动一动。</span></h1><p>把今天的小日常，记进生活里。<br>一点点就好，我们慢慢来。</p></div><img class="hero-art" src="./assets/picnic.webp" alt="吃饭的小兔和举哑铃的小熊"></section><div class="section-head"><h2>今天，记一点 <small>A LITTLE EVERY DAY</small></h2><p>从一件小事开始 ↙</p></div><section class="quick-grid" aria-label="快速记录">${[['food','吃了什么','每一餐，都算数'],['activity','动一动','散步也很棒'],['weight','记体重','关注自己的变化']].map(([type,title,description])=>`<button class="quick-card ${type}" data-add="${type}">${art(type)}<span><strong>${title}</strong><small>${description}</small></span><span class="plus" aria-hidden="true">+</span></button>`).join('')}</section><div class="dashboard-bottom"><div><div class="section-head"><h2>今天的小足迹</h2><span class="eyebrow">TODAY</span></div><section class="panel"><div class="stats"><div class="stat"><p class="stat-label">已记饮食</p><strong>${stats.meals}</strong><small>餐</small></div><div class="stat"><p class="stat-label">活动时长</p><strong>${stats.minutes}</strong><small>分钟</small></div><div class="stat"><p class="stat-label">最近体重</p><strong>${latestWeight ? latestWeight.weight : '—'}</strong><small>kg</small></div></div><div class="week-strip">${Array.from({length:7},(_,i)=>{const day = dateOffset(i - 6);return `<div class="day-cell ${data.some(e=>e.date===day)?'has':''} ${i===6?'today':''}"><span>${['日','一','二','三','四','五','六'][new Date(day+'T12:00:00').getDay()]}</span><i>${data.some(e=>e.date===day)?'✓':Number(day.slice(-2))}</i></div>`;}).join('')}</div></section></div><div><div class="section-head"><h2>刚刚记下的</h2><button class="text-button" data-tab="records">翻翻记录本 →</button></div><section class="panel">${daily.length ? daily.slice(-2).reverse().map(entryRow).join('') : `<div class="small-empty"><div class="empty-doodle">${art('food')}</div><div><p>今天的故事，等你来写。</p><small>点上面的卡片，记下第一笔吧。</small><button class="text-button" data-action="demo">先看看示例 ↗</button></div></div>`}</section></div></div>`;
 }
 function entryRow(entry) {
   const detail = entry.type === 'food' ? `${entry.meal} · ${entry.quantity || '未填写份量'}` : entry.type === 'activity' ? `${entry.minutes} 分钟` : `${entry.weight} kg`;
@@ -79,7 +74,7 @@ function entryRow(entry) {
 function recordsView() {
   const filtered = currentEntries().filter(e => filter === 'all' || e.type === filter).sort((a,b)=>b.date.localeCompare(a.date));
   const dates = [...new Set(filtered.map(e=>e.date))];
-  return `<div class="page-title"><div><h1>我的记录本</h1><p>把平凡的一天，认真收藏。</p></div><button class="primary" data-action="choose-add">＋ 记一笔</button></div><div class="filters">${[['all','全部'],...Object.entries(types)].map(([id,title])=>`<button class="chip ${filter===id?'active':''}" data-filter="${id}">${title}</button>`).join('')}</div>${dates.length ? dates.map(date=>`<section class="timeline-group"><h2 class="timeline-date">${date.replaceAll('-',' / ')} ${date===localDay()?'· 今天':''}</h2><div class="panel">${filtered.filter(e=>e.date===date).map(entryRow).join('')}</div></section>`).join('') : `<section class="panel large-empty"><img src="./assets/friends.svg" alt="小兔与小熊"><h2>记录本还是空白的</h2><p>记下一顿饭、一次散步，或今天的体重。</p><button class="primary" data-action="choose-add">写下第一笔</button></section>`}`;
+  return `<div class="page-title"><div><h1>我的记录本</h1><p>把平凡的一天，认真收藏。</p></div><button class="primary" data-action="choose-add">＋ 记一笔</button></div><div class="filters">${[['all','全部'],...Object.entries(types)].map(([id,title])=>`<button class="chip ${filter===id?'active':''}" data-filter="${id}">${title}</button>`).join('')}</div>${dates.length ? dates.map(date=>`<section class="timeline-group"><h2 class="timeline-date">${date.replaceAll('-',' / ')} ${date===localDay()?'· 今天':''}</h2><div class="panel">${filtered.filter(e=>e.date===date).map(entryRow).join('')}</div></section>`).join('') : `<section class="panel large-empty"><img src="./assets/picnic.webp" alt="小兔与小熊"><h2>记录本还是空白的</h2><p>记下一顿饭、一次散步，或今天的体重。</p><button class="primary" data-action="choose-add">写下第一笔</button></section>`}`;
 }
 function chartSVG(weights) {
   if (!weights.length) return '<div class="large-empty"><p>这个日期范围还没有体重记录。<br>记下一次测量，就会在这里看到。</p></div>';
@@ -106,7 +101,7 @@ function settingsView() {
   return `<div class="page-title"><div><h1>我的小空间</h1><p>记录属于你，想带走的时候就带走。</p></div></div><div class="settings-grid"><section class="panel"><h2>备份与恢复</h2><p>记录保存在这个浏览器里。换设备或清除浏览器数据前，请下载一份备份。恢复功能支持本网页版导出的完整备份文件。</p><div class="actions"><button class="secondary" data-action="backup">↓ 下载全部记录备份</button><button class="secondary" data-action="import">↑ 从备份恢复</button>${storageError ? '<button class="secondary" data-action="raw">↓ 下载原始存储数据</button>' : ''}</div></section><section class="panel"><h2>放到手机主屏幕</h2><p>在 iPhone 的 Safari 打开网页，点「分享」，选择「添加到主屏幕」。首次联网打开后，可在离线时继续记录。</p><p class="mini-note">各设备和浏览器分别保存记录。本站当前的访问权限由发布者设置。</p><button class="text-button" data-tab="about">了解这个小工具 →</button></section><section class="panel"><h2>先逛逛示例</h2><p>用一份虚构的两周记录，体验记录本和体重趋势。</p><button class="secondary" data-action="${demo?'exit-demo':'demo'}">${demo?'回到我的记录':'进入示例模式 ↗'}</button></section><section class="panel"><h2>整理记录本</h2><p>当前${demo?'示例':'本机'}共有 ${currentEntries().length} 条记录。单条记录可以在「记录本」里编辑或删除。</p><button class="secondary danger" data-action="clear">清空${demo?'示例':'本机'}记录</button></section></div>`;
 }
 function aboutView() {
-  return `<div class="reading"><div class="page-title"><div><span class="eyebrow">A LITTLE LIFE EXPERIMENT</span><h1 style="margin-top:12px">你好，这里是动吃动吃。</h1></div></div><img src="./assets/friends.svg" alt="一起吃饭运动的小兔和小熊" style="width:100%;max-height:230px"><h2>好好吃饭，好好生活。</h2><p>这是 Robin 从第一次制作 iPhone App 开始的小尝试。后来，它变成了一个打开网页就能用的日常记录本。</p><h2>你的日常，由你保管。</h2><p>饮食、运动、体重和备注都保存在当前浏览器中。应用没有账户系统，也不会主动上传这些记录。浏览器数据清除或更换设备时，需要用你导出的备份恢复。</p><p>站点托管服务可能处理访问所需的常规网络信息。记录会在你主动导出或分享时包含在文件中。</p><h2>简单一点，也很好。</h2><p>统计和趋势来自你填写的数据。你可以选取一段时间，生成报告，交给自己选择的 AI 或专业人士进一步分析。</p><button class="primary" data-tab="today">回到今天 ${icon('arrow')}</button></div>`;
+  return `<div class="reading"><div class="page-title"><div><span class="eyebrow">A LITTLE LIFE EXPERIMENT</span><h1 style="margin-top:12px">你好，这里是动吃动吃。</h1></div></div><img src="./assets/picnic.webp" alt="一起吃饭运动的小兔和小熊" class="about-art"><h2>好好吃饭，好好生活。</h2><p>这是 Robin 从第一次制作 iPhone App 开始的小尝试。后来，它变成了一个打开网页就能用的日常记录本。</p><h2>你的日常，由你保管。</h2><p>饮食、运动、体重和备注都保存在当前浏览器中。应用没有账户系统，也不会主动上传这些记录。浏览器数据清除或更换设备时，需要用你导出的备份恢复。</p><p>站点托管服务可能处理访问所需的常规网络信息。记录会在你主动导出或分享时包含在文件中。</p><h2>简单一点，也很好。</h2><p>统计和趋势来自你填写的数据。你可以选取一段时间，生成报告，交给自己选择的 AI 或专业人士进一步分析。</p><button class="primary" data-tab="today">回到今天 ${icon('arrow')}</button></div>`;
 }
 function openModal(html) {
   if (previewURL) { URL.revokeObjectURL(previewURL); previewURL = null; }
@@ -156,28 +151,28 @@ async function imageReport() {
   const canvas = document.createElement('canvas');
   canvas.width = 900; canvas.height = 1450;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle='#f8f5ed';ctx.fillRect(0,0,900,1450);
-  ctx.strokeStyle='#637b58';ctx.lineWidth=2;ctx.strokeRect(35,35,830,1380);
-  ctx.fillStyle='#383b32';ctx.font='bold 46px sans-serif';ctx.fillText('动吃动吃',80,115);
-  ctx.font='23px sans-serif';ctx.fillStyle='#7b826e';ctx.fillText('我的日常小报告',80,161);
+  ctx.fillStyle='#fffaf3';ctx.fillRect(0,0,900,1450);
+  ctx.strokeStyle='#16596c';ctx.lineWidth=2;ctx.strokeRect(35,35,830,1380);
+  ctx.fillStyle='#16354b';ctx.font='bold 46px sans-serif';ctx.fillText('动吃动吃',80,115);
+  ctx.font='23px sans-serif';ctx.fillStyle='#546674';ctx.fillText('我的日常小报告',80,161);
   ctx.fillText(`${range.start} — ${range.end}`,80,208);
-  const picture = new Image();picture.src='./assets/friends.svg';
-  try { await picture.decode();ctx.drawImage(picture,425,55,380,230); } catch { /* The report remains readable without the decorative illustration. */ }
-  ctx.fillStyle='#e5ebda';ctx.fillRect(70,270,760,230);
+  const picture = new Image();picture.src='./assets/picnic.webp';
+  try { await picture.decode();ctx.drawImage(picture,458,59,350,197); } catch { /* The report remains readable without the decorative illustration. */ }
+  ctx.fillStyle='#e1f1ea';ctx.fillRect(70,270,760,230);
   const s=summarize(reportEntries());
-  ctx.fillStyle='#4d6043';ctx.font='25px sans-serif';
+  ctx.fillStyle='#16566b';ctx.font='25px sans-serif';
   [`记录饮食   ${s.meals} 餐（${s.foods} 条）`,`累计运动   ${s.activities} 次 · ${s.minutes} 分钟`,`有记录的日子   ${s.days} 天`].forEach((line,i)=>ctx.fillText(line,105,330+i*60));
-  ctx.fillStyle='#383b32';ctx.font='bold 28px sans-serif';ctx.fillText('体重的小变化',80,575);
-  ctx.font='20px sans-serif';ctx.fillStyle='#7b826e';ctx.fillText('kg · 同日取最后一笔',80,615);
+  ctx.fillStyle='#16354b';ctx.font='bold 28px sans-serif';ctx.fillText('体重的小变化',80,575);
+  ctx.font='20px sans-serif';ctx.fillStyle='#546674';ctx.fillText('kg · 同日取最后一笔',80,615);
   if(s.weights.length) {
     const svg = chartSVG(s.weights).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" ');
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
     try { const image = new Image(); image.src=url;await image.decode();ctx.drawImage(image,60,655,780,330); }
     finally { URL.revokeObjectURL(url); }
-    ctx.font='23px sans-serif';ctx.fillStyle='#4d6043';ctx.fillText(`首末体重   ${s.weights[0].weight} → ${s.weights.at(-1).weight} kg`,80,1050);
+    ctx.font='23px sans-serif';ctx.fillStyle='#16566b';ctx.fillText(`首末体重   ${s.weights[0].weight} → ${s.weights.at(-1).weight} kg`,80,1050);
     ctx.fillText(`共 ${s.weights.length} 次测量`,80,1095);
   } else { ctx.font='24px sans-serif';ctx.fillText('这段时间还没有体重记录',230,810); }
-  ctx.font='21px sans-serif';ctx.fillStyle='#7b826e';
+  ctx.font='21px sans-serif';ctx.fillStyle='#546674';
   ['统计来自自行填写的记录。','连线仅连接已有测量点。','每一口、每一步，都值得记下来。'].forEach((line,i)=>ctx.fillText(line,80,1210+i*47));
   if(demo) { ctx.fillStyle='#ad7951';ctx.fillText('示例数据',700,1380); }
   const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
