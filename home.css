@@ -98,32 +98,25 @@ h2 i {color:var(--accent);font:italic 1.3rem var(--roman)}
 .filter-group {display:flex;order:2;gap:.35rem}
 .filter-chip {padding:.34rem 1rem;border-radius:2rem;font-size:.92rem;min-height:2.65rem}
 .filter-chip.active {color:var(--paper);background:var(--ocean)}
-.entries {display:grid;grid-template-columns:2fr 3fr;column-gap:clamp(2rem,4vw,4rem)}
-.journal-card {grid-column:2}
-.journal-card a {display:flex;height:100%;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.journal-card:first-child a {padding-top:0}
-.journal-card:last-child a {border-bottom:none}
-.journal-card.feature {grid-row:1/5;grid-column:1}
-.feature a {display:block;padding:0;border-bottom:none}
-.entry-art {border-radius:.7rem;object-fit:cover;flex:none}
-.feature .entry-art {width:100%;margin-bottom:1.35rem}
-.entry-copy {flex:1;min-width:0}
+/* Chronological archive. Keep DOM, reading and visual order aligned. */
+.entries {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem var(--gap)}
+.journal-card a {display:grid;grid-template-columns:1fr auto;align-content:start;align-items:start;gap:1rem .65rem;height:100%}
+.entry-art {grid-column:1/-1;width:100%;aspect-ratio:1.58;object-fit:cover;border-radius:.7rem;background:var(--wash)}
+.entry-copy {min-width:0}
+.journal-card .arrow {color:var(--ocean);margin-top:.1rem}
+.journal-card h3 {font-size:clamp(1.22rem,1.6vw,1.4rem);text-wrap:pretty}
 @media(min-width:761px) {
-  .journal-card:not(.feature) .entry-art {width:24%;aspect-ratio:1.48}
-  .entries[data-show=life] .journal-card .entry-art {width:100%;aspect-ratio:1.78;margin:0 0 1.2rem}
-  .entries[data-show=life] .journal-card a {display:block;border-bottom:none}
-  .entries[data-show=life] .journal-card .arrow {margin-top:1rem}
-  .entries[data-show=life] .journal-card h3 {font-size:clamp(1.35rem,1.9vw,1.65rem)}
+  .journal-card.feature {grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:2rem}
+  .feature a {grid-template-columns:45% minmax(0,1fr);gap:1rem clamp(2rem,4vw,4rem);align-content:center}
+  .feature .entry-art {grid-column:1;grid-row:1/3;aspect-ratio:1.78}
+  .feature .entry-copy {align-self:end;max-width:28em}
+  .feature h3 {font-size:clamp(1.8rem,2.6vw,2.45rem);margin:.6rem 0}
+  .feature .entry-deck {font-size:1rem}
+  .feature .arrow {grid-column:2}
 }
-.feature .arrow {margin-top:1rem}
-.entries[data-show=learning] {display:block}
-.entries[data-show=life] {grid-template-columns:1fr 1fr;align-items:start}
-.entries[data-show=life] .feature {grid-row:auto}
-.entries[data-show=life] .journal-card:not(.feature) a {padding-top:0}
 .metadata {color:var(--muted);font-size:.82rem;gap:.75rem;font-variant-numeric:tabular-nums}
 .metadata span {color:var(--accent)}
 .entry-copy h3 {margin:.35rem 0}
-.journal-card:not(.feature) h3 {font-size:1.28rem}
 .entry-deck {font-size:.92rem}
 /* About and media */
 .about {background:linear-gradient(120deg,var(--wash),var(--cover))}
@@ -185,8 +178,7 @@ footer {justify-content:space-between;padding-block:1.55rem;font-size:.88rem;col
   .work-title {display:block}
   .work-title span {display:block;margin-top:.25rem}
   .work p {font-size:.91rem}
-  .entries {grid-template-columns:1fr 1.5fr}
-  .journal-card:not(.feature) .entry-deck {display:none}
+  .entries {grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-layout {gap:4vw}
 }
 @media(max-width:760px) {
@@ -221,13 +213,15 @@ footer {justify-content:space-between;padding-block:1.55rem;font-size:.88rem;col
   .journal .section-head::after {display:none}
   .journal .section-head {justify-content:space-between;gap:.6rem}
   .filter-chip {padding:.3rem .68rem}
-  .entries,.entries[data-show=life] {display:block}
-  .journal-card a,.entries[data-show=life] .journal-card:not(.feature) a,.feature a {display:flex;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--line);gap:.85rem}
-  .feature h3 {font-size:1.28rem}
-  .entry-art,.feature .entry-art {width:26%;margin:0;aspect-ratio:1.1;object-fit:cover;border-radius:.4rem}
+  .entries {display:block}
+  .journal-card a {display:flex;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--line);gap:.85rem}
+  .journal-card:first-child a {padding-top:0}
+  .journal-card:last-child a {border-bottom:none}
+  .entry-art {width:26%;flex:none;aspect-ratio:1.1;border-radius:.4rem}
   .entry-copy {flex:1}
-  .feature .arrow {margin:0}
-  .entry-deck {display:none}
+  .journal-card .arrow {margin:0}
+  .entry-deck {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;line-height:1.7}
+  .journal-card h3 {font-size:1.17rem}
   .timeline li {gap:1rem}
   .post-body {font-size:1.03rem;line-height:1.95}
   .post-header {margin:1.6rem 0}
@@ -255,8 +249,4 @@ footer {justify-content:space-between;padding-block:1.55rem;font-size:.88rem;col
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important}
-}
-@media(max-width:760px) {
-  .journal-card:not(.feature) .entry-deck,.journal-card.feature .entry-deck {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;line-height:1.7}
-  .entry-copy h3,.journal-card:not(.feature) h3 {font-size:1.17rem}
 }
