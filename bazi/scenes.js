@@ -10,7 +10,26 @@ function printPhoto(sign) {
   const i = animals.indexOf(sign);
   return '<figure class="print">'+sticker(sign)+'<figcaption>生肖'+sign+'　/　'+props[i]+'</figcaption></figure>';
 }
-document.getElementById('previews').innerHTML = [...'虎兔龙蛇马'].map(sticker).join('');
+const album=document.getElementById('previews'),viewer=document.getElementById('viewer');
+album.innerHTML=[...animals].map((sign,i)=>'<button type="button" data-animal="'+i+'" aria-label="查看生肖'+sign+'">'+sticker(sign)+'<span>'+sign+'</span></button>').join('');
+let currentPhoto=0;
+function viewPhoto(n){
+  currentPhoto=(n+12)%12;
+  document.getElementById('bigPhoto').innerHTML=printPhoto(animals[currentPhoto]);
+}
+album.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  viewPhoto(Number(button.dataset.animal));
+  viewer.showModal();
+});
+document.getElementById('prev').onclick=()=>viewPhoto(currentPhoto-1);
+document.getElementById('next').onclick=()=>viewPhoto(currentPhoto+1);
+document.getElementById('close').onclick=()=>viewer.close();
+viewer.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')viewPhoto(currentPhoto-1);
+  if(e.key==='ArrowRight')viewPhoto(currentPhoto+1);
+});
 
 // The month supplies the first impulse. The day supplies the desired outcome.
 const reactions = {
